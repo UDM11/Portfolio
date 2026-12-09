@@ -1,118 +1,41 @@
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { 
-  ArrowRight, Download, Github, Linkedin, Mail, Code2, Sparkles, Zap, Target, 
-  ChevronDown, Play, Globe, Palette, Layers, Server, Database, Brain, 
-  MessageSquare, GitBranch, Monitor, Figma, Settings, Cloud, Check, 
-  Terminal, ExternalLink, Calendar, MapPin, Eye, Copy, RefreshCw 
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowRight,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  Code2,
+  Terminal,
+  ExternalLink,
+  Calendar,
+  MapPin,
+  Copy,
+  RefreshCw,
+  X,
+  Check,
+  MessageSquare,
+  Globe,
+  Clock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { useState, useEffect, useRef } from "react";
-import heroBg from "@/assets/hero-bg.webp";
-import profileImg from "@/assets/profile.webp";
-import { GlowCard } from "@/components/ui/GlowCard";
 import { useToast } from "@/hooks/use-toast";
-import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+  TooltipProvider,
+} from "@/components/ui/tooltip";
 import SEO from "@/components/SEO";
 
-// Hydration-safe Floating Particles
-const FloatingParticles = () => {
-  const [isMounted, setIsMounted] = useState(false);
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-  if (!isMounted) return null;
-
-  const particles = Array.from({ length: 35 }, (_, i) => ({
-    id: i,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    size: Math.random() * 3 + 1,
-    duration: Math.random() * 15 + 10,
-  }));
-
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-      {particles.map((particle) => (
-        <motion.div
-          key={particle.id}
-          className="absolute w-1 h-1 bg-primary/25 rounded-full"
-          style={{
-            left: `${particle.x}%`,
-            top: `${particle.y}%`,
-            width: `${particle.size}px`,
-            height: `${particle.size}px`,
-          }}
-          animate={{
-            y: [-10, -90],
-            opacity: [0, 0.7, 0],
-          }}
-          transition={{
-            duration: particle.duration,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-        />
-      ))}
-    </div>
-  );
-};
-
-// Rotating Typewriter role selector
-const TypewriterRoles = () => {
-  const roles = [
-    "Full-Stack Web Developer",
-    "AI Integration Specialist",
-    "Chatbot Automation Engineer",
-    "Software Engineer Student"
-  ];
-  
-  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
-  const [currentText, setCurrentText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  
-  useEffect(() => {
-    let timer: NodeJS.Timeout;
-    const fullText = roles[currentRoleIndex];
-    const typingSpeed = isDeleting ? 30 : 80;
-    
-    if (!isDeleting && currentText === fullText) {
-      timer = setTimeout(() => setIsDeleting(true), 2200);
-    } else if (isDeleting && currentText === "") {
-      setIsDeleting(false);
-      setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
-    } else {
-      timer = setTimeout(() => {
-        setCurrentText((prev) => 
-          isDeleting 
-            ? fullText.substring(0, prev.length - 1)
-            : fullText.substring(0, prev.length + 1)
-        );
-      }, typingSpeed);
-    }
-    
-    return () => clearTimeout(timer);
-  }, [currentText, isDeleting, currentRoleIndex]);
-
-  return (
-    <span className="gradient-text font-semibold whitespace-nowrap">
-      {currentText}
-      <motion.span
-        animate={{ opacity: [1, 0] }}
-        transition={{ duration: 0.8, repeat: Infinity }}
-        className="inline-block w-0.5 h-6 bg-primary ml-1 align-middle"
-      />
-    </span>
-  );
-};
-
-// Interactive Developer Console mock
+// Interactive Developer Console (Hero focal moment)
 const DeveloperConsole = () => {
   const [activeTab, setActiveTab] = useState<"json" | "sh">("json");
   const [shLogs, setShLogs] = useState<string[]>([]);
@@ -129,17 +52,16 @@ const DeveloperConsole = () => {
     if (isRunning) return;
     setIsRunning(true);
     setShLogs(["$ npm run check-stack"]);
-    
+
     const logs = [
-      "Initializing diagnostics protocol...",
-      "Resolving database client... Supabase OK",
-      "Deploying local AI endpoint... OpenAI RAG OK",
-      "Mapping skills directory structure:",
-      "  ● React / Next.js (Frontend Interfaces)",
-      "  ● FastAPI / PostgreSQL (High-speed APIs)",
-      "  ● LangChain / Chatbots (Intelligent Logic)",
-      "Status check: All microservices ONLINE",
-      "Ready to build next production product."
+      "Initializing diagnostics...",
+      "Supabase PostgreSQL client ... OK",
+      "FastAPI + OpenAI RAG endpoint ... OK",
+      "Active modules:",
+      "  - React / Next.js (UI architecture)",
+      "  - FastAPI / PostgreSQL (REST APIs)",
+      "  - LangChain / WhatsApp bots (automation)",
+      "Status: ready",
     ];
 
     logs.forEach((log, index) => {
@@ -148,7 +70,7 @@ const DeveloperConsole = () => {
         if (index === logs.length - 1) {
           setIsRunning(false);
         }
-      }, (index + 1) * 350);
+      }, (index + 1) * 280);
     });
   };
 
@@ -159,236 +81,178 @@ const DeveloperConsole = () => {
   }, [activeTab]);
 
   return (
-    <GlowCard glowColor="rgba(14, 165, 233, 0.12)" className="border border-border/10 shadow-2xl rounded-3xl overflow-hidden w-full max-w-md mx-auto bg-card/65 backdrop-blur-2xl">
-      {/* Tab controls */}
-      <div className="flex items-center justify-between px-5 py-3 border-b border-border/10 bg-muted/40">
+    <div className="rounded-2xl border border-[#1e2433] bg-[#0b0d14] text-[#eef0f5] shadow-[0_12px_32px_rgba(11,13,20,0.14)] overflow-hidden w-full">
+      {/* Window bar */}
+      <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.08] bg-[#11141c]">
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-full bg-red-400/80" />
-          <span className="w-3 h-3 rounded-full bg-yellow-400/80" />
-          <span className="w-3 h-3 rounded-full bg-green-400/80" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
         </div>
-        <div className="flex items-center gap-1 bg-background/55 border border-border/5 px-2.5 py-0.5 rounded text-[10px] font-mono text-muted-foreground select-none">
-          <Terminal className="w-2.5 h-2.5 text-primary" />
+        <div className="flex items-center gap-1.5 text-xs font-mono text-[#a3a9b8]">
+          <Terminal className="w-3.5 h-3.5 text-[#7a8296]" strokeWidth={1.5} />
           <span>umesh_darlami ~ zsh</span>
         </div>
-        <div className="w-8" />
+        <div className="w-10" />
       </div>
 
-      <div className="flex border-b border-border/10 bg-card/45 text-[11px] font-mono select-none">
+      {/* File tabs */}
+      <div className="flex border-b border-white/[0.08] bg-[#0e1118] text-xs font-mono">
         <button
+          type="button"
           onClick={() => setActiveTab("json")}
-          className={`flex items-center gap-1.5 px-4 py-2 border-r border-border/10 transition-colors ${
-            activeTab === "json" 
-              ? "bg-background text-primary border-t-2 border-t-primary" 
-              : "text-muted-foreground hover:text-foreground"
+          className={`flex items-center gap-2 px-4 py-2 border-r border-white/[0.08] transition-colors duration-150 ${
+            activeTab === "json"
+              ? "bg-[#0b0d14] text-[#eef0f5] border-t-2 border-t-[#38bdf8]"
+              : "text-[#7a8296] hover:text-[#a3a9b8]"
           }`}
         >
-          <Code2 className="w-3 h-3 text-yellow-500" />
+          <Code2 className="w-3.5 h-3.5" strokeWidth={1.5} />
           <span>developer.json</span>
         </button>
         <button
+          type="button"
           onClick={() => {
             setActiveTab("sh");
             if (!isRunning) runShScript();
           }}
-          className={`flex items-center gap-1.5 px-4 py-2 border-r border-border/10 transition-colors ${
-            activeTab === "sh" 
-              ? "bg-background text-primary border-t-2 border-t-primary" 
-              : "text-muted-foreground hover:text-foreground"
+          className={`flex items-center gap-2 px-4 py-2 border-r border-white/[0.08] transition-colors duration-150 ${
+            activeTab === "sh"
+              ? "bg-[#0b0d14] text-[#eef0f5] border-t-2 border-t-[#38bdf8]"
+              : "text-[#7a8296] hover:text-[#a3a9b8]"
           }`}
         >
-          <Terminal className="w-3 h-3 text-green-500" />
+          <Terminal className="w-3.5 h-3.5" strokeWidth={1.5} />
           <span>diagnostics.sh</span>
         </button>
       </div>
 
-      {/* Code Area */}
-      <div className="p-5 h-[230px] overflow-y-auto font-mono text-[12px] leading-relaxed text-left bg-background/20 backdrop-blur-md relative" ref={terminalRef}>
-        <AnimatePresence mode="wait">
-          {activeTab === "json" ? (
-            <motion.div
-              key="json"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.15 }}
-            >
-              <pre className="text-foreground/90 whitespace-pre-wrap select-all">
-{`{
-  "name": `}<span className="text-emerald-500">"Umesh Darlami"</span>{`,
-  "role": `}<span className="text-emerald-500">"Full-Stack Developer"</span>{`,
-  "education": `}<span className="text-emerald-500">"BCSIT Student"</span>{`,
-  "specialties": [
-    `}<span className="text-sky-500">"React / Next.js"</span>{`,
-    `}<span className="text-sky-500">"FastAPI / PostgreSQL"</span>{`,
-    `}<span className="text-sky-500">"AI Agent Workflows"</span>{`,
-    `}<span className="text-sky-500">"WhatsApp Bots"</span>{`
+      {/* Console body */}
+      <div
+        ref={terminalRef}
+        className="p-5 h-[240px] overflow-y-auto font-mono text-xs leading-relaxed text-left"
+      >
+        {activeTab === "json" ? (
+          <pre className="text-[#eef0f5]/90 whitespace-pre-wrap select-all">
+            {`{
+  "name": `}
+            <span className="text-[#4cc38a]">"Umesh Darlami"</span>
+            {`,
+  "role": `}
+            <span className="text-[#4cc38a]">"Full-Stack Developer"</span>
+            {`,
+  "education": `}
+            <span className="text-[#4cc38a]">"BCSIT, Liberty College"</span>
+            {`,
+  "location": `}
+            <span className="text-[#4cc38a]">"Kathmandu, Nepal"</span>
+            {`,
+  "focus": [
+    `}
+            <span className="text-[#7dd3fc]">"React / Next.js"</span>
+            {`,
+    `}
+            <span className="text-[#7dd3fc]">"FastAPI / PostgreSQL"</span>
+            {`,
+    `}
+            <span className="text-[#7dd3fc]">"AI Agent Workflows"</span>
+            {`,
+    `}
+            <span className="text-[#7dd3fc]">"WhatsApp Automation"</span>
+            {`
   ]
 }`}
-              </pre>
-            </motion.div>
-          ) : (
-            <motion.div
-              key="sh"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.15 }}
-              className="text-foreground/90 whitespace-pre-line"
-            >
-              {shLogs.map((log, index) => {
-                let colorClass = "text-muted-foreground/95";
-                if (log.startsWith("$")) colorClass = "text-primary font-bold";
-                else if (log.includes("OK")) colorClass = "text-emerald-500 font-semibold";
-                else if (log.includes("●")) colorClass = "text-foreground font-medium";
-                else if (log.includes("Status check:")) colorClass = "text-sky-500 font-bold";
-                
-                return (
-                  <div key={index} className={colorClass}>
-                    {log}
-                  </div>
-                );
-              })}
-              {isRunning && (
-                <motion.span
-                  animate={{ opacity: [1, 0] }}
-                  transition={{ duration: 0.8, repeat: Infinity }}
-                  className="inline-block w-1.5 h-3.5 bg-emerald-500 ml-1 align-middle"
-                />
-              )}
-              {!isRunning && (
-                <button 
-                  onClick={runShScript}
-                  className="mt-3.5 text-[10px] flex items-center gap-1 px-2.5 py-1 rounded bg-muted/60 border border-border/10 hover:bg-muted text-primary transition-colors select-none"
-                >
-                  <RefreshCw className="w-2.5 h-2.5" />
-                  <span>Rerun diagnostics</span>
-                </button>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
+          </pre>
+        ) : (
+          <div className="space-y-1">
+            {shLogs.map((log, index) => {
+              let colorClass = "text-[#a3a9b8]";
+              if (log.startsWith("$")) colorClass = "text-[#7dd3fc]";
+              else if (log.includes("OK") || log.includes("ready"))
+                colorClass = "text-[#4cc38a]";
+              else if (log.includes("  -")) colorClass = "text-[#eef0f5]";
+
+              return (
+                <div key={index} className={colorClass}>
+                  {log}
+                </div>
+              );
+            })}
+            {!isRunning && (
+              <button
+                type="button"
+                onClick={runShScript}
+                className="mt-3 text-xs inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1a1e28] border border-white/10 hover:bg-[#232836] text-[#eef0f5] transition-colors duration-150"
+              >
+                <RefreshCw className="w-3 h-3" strokeWidth={1.5} />
+                <span>Rerun diagnostics</span>
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
-      <div className="flex items-center justify-between px-5 py-2 border-t border-border/10 bg-muted/15 font-mono text-[10px] text-muted-foreground select-none">
-        <div className="flex items-center gap-2">
-          <span>LF</span>
+      {/* Status bar */}
+      <div className="flex items-center justify-between px-4 py-2 border-t border-white/[0.08] bg-[#11141c] font-mono text-[11px] text-[#7a8296]">
+        <div className="flex items-center gap-3">
           <span>UTF-8</span>
-          <span>JSON</span>
+          <span>{activeTab === "json" ? "JSON" : "ZSH"}</span>
         </div>
-        <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>Live Link</span>
+        <div className="flex items-center gap-1.5 text-[#a3a9b8]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#4cc38a]" />
+          <span>Online</span>
         </div>
-      </div>
-    </GlowCard>
-  );
-};
-
-// Profile Photo bezel
-const ProfileBezel = () => {
-  return (
-    <div className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto aspect-square rounded-full flex items-center justify-center z-10 group/profile">
-      <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-primary/10 to-accent/10 blur-[25px] group-hover/profile:scale-105 transition-transform duration-500" />
-      
-      <motion.div
-        className="absolute inset-0 rounded-full border-2 border-dashed border-primary/30"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-      />
-      
-      <motion.div
-        className="absolute -inset-1 rounded-full bg-gradient-to-r from-primary/25 via-accent/25 to-primary/25 opacity-70 blur-sm"
-        animate={{
-          scale: [1, 1.02, 1],
-          rotate: [0, 180, 360],
-        }}
-        transition={{
-          duration: 15,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-      />
-      
-      <div className="absolute inset-1 rounded-full border-4 border-card/85 bg-card/65 backdrop-blur-xl shadow-xl flex items-center justify-center overflow-hidden">
-        <img
-          src={profileImg}
-          alt="Umesh Darlami"
-          className="w-full h-full object-cover transition-transform duration-700 group-hover/profile:scale-105"
-        />
-      </div>
-      
-      <div className="absolute bottom-1 right-1 flex items-center gap-1 bg-background border border-border/10 px-2.5 py-1 rounded-full shadow-lg">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-        <span className="text-[9px] font-bold text-foreground tracking-wide font-mono">LIVE</span>
       </div>
     </div>
   );
 };
 
-// Stats Section Items
+// Summary stats — factual portfolio figures, tabular numerals
 const stats = [
-  { 
-    number: "10+", 
-    label: "Projects Completed", 
-    icon: Code2,
-    details: "Full-Stack Web Apps, Custom AI Chatbots, & Automation Scripts",
-    glow: "rgba(14, 165, 233, 0.15)"
+  {
+    number: "10+",
+    label: "Projects shipped",
+    details: "Full-stack web applications, REST APIs, and custom chatbots",
   },
-  { 
-    number: "2+", 
-    label: "Years Experience", 
-    icon: Zap,
-    details: "Professional frontend/backend work and freelance software solutions",
-    glow: "rgba(168, 85, 247, 0.15)"
+  {
+    number: "2+ yrs",
+    label: "Engineering experience",
+    details: "Production frontend, Python backend, and freelance delivery",
   },
-  { 
-    number: "100%", 
-    label: "Client Satisfaction", 
-    icon: Target,
-    details: "Meeting requirements, clean UI architecture, & thorough deployments",
-    glow: "rgba(34, 197, 94, 0.15)"
+  {
+    number: "FastAPI + React",
+    label: "Primary stack",
+    details: "TypeScript, PostgreSQL, Supabase, and LangChain workflows",
   },
-  { 
-    number: "24/7", 
-    label: "Support Available", 
-    icon: Sparkles,
-    details: "Continuous integration checkups & fast communication turnaround",
-    glow: "rgba(244, 63, 94, 0.15)"
+  {
+    number: "UTC+5:45",
+    label: "Kathmandu base",
+    details: "Available for remote freelance and engineering roles",
   },
 ];
 
 const StatsSection = () => {
   return (
-    <section className="py-16 relative overflow-hidden bg-muted/15 border-y border-border/5">
-      <div className="container mx-auto px-4 z-10 relative">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-          {stats.map((stat, index) => (
-            <motion.div
+    <section className="py-12 border-y border-border bg-card">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {stats.map((stat) => (
+            <div
               key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.08, duration: 0.5 }}
+              className="p-5 rounded-xl border border-border bg-background flex flex-col justify-between"
             >
-              <GlowCard
-                glowColor={stat.glow}
-                className="p-6 h-full border border-border/10 bg-card/45 backdrop-blur-xl shadow-lg flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="w-10 h-10 mb-4 rounded-xl bg-primary/10 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                    <stat.icon className="h-5 w-5 text-primary" />
-                  </div>
-                  <div className="text-2xl sm:text-3xl font-extrabold mb-1 tracking-tight gradient-text font-outfit">
-                    {stat.number}
-                  </div>
-                  <p className="text-sm font-semibold text-foreground/90 mb-1">{stat.label}</p>
-                </div>
-                <p className="text-xs text-muted-foreground leading-relaxed mt-2 border-t border-border/5 pt-2">
-                  {stat.details}
+              <div>
+                <p className="text-xs font-medium text-muted-foreground mb-2">
+                  {stat.label}
                 </p>
-              </GlowCard>
-            </motion.div>
+                <div className="text-2xl font-medium tracking-tight text-foreground tabular-nums mb-2">
+                  {stat.number}
+                </div>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed pt-3 border-t border-border">
+                {stat.details}
+              </p>
+            </div>
           ))}
         </div>
       </div>
@@ -396,135 +260,118 @@ const StatsSection = () => {
   );
 };
 
-// Skill Showcase structured groups
+// Tech Stack Showcase
 const techGroups = [
   {
-    title: "Frontend Architecture",
-    description: "Building responsive, modern, and high-performance user interfaces.",
-    glow: "rgba(14, 165, 233, 0.12)",
+    title: "Frontend architecture",
+    description: "Responsive, accessible interfaces with strict type safety.",
     items: [
       { name: "React", level: "90%", desc: "Component architecture, hooks, state management" },
-      { name: "Next.js", level: "85%", desc: "SSR, static site generation, routing optimization" },
-      { name: "TypeScript", level: "85%", desc: "Strict type safety, module interfaces, generics" },
-      { name: "HTML & CSS", level: "95%", desc: "Semantic layout markup, flexbox/grid, custom animations" },
-      { name: "Tailwind CSS", level: "95%", desc: "Utility-first layouts, responsive structures, customization" },
-      { name: "Framer Motion", level: "85%", desc: "Smooth layout transitions, scroll triggers, micro-animations" },
-    ]
+      { name: "Next.js", level: "85%", desc: "SSR, static generation, routing optimization" },
+      { name: "TypeScript", level: "85%", desc: "Strict type safety, interfaces, generics" },
+      { name: "Tailwind CSS", level: "95%", desc: "Utility-first layouts and design systems" },
+      { name: "HTML & CSS", level: "95%", desc: "Semantic markup, flexbox/grid, responsive layout" },
+      { name: "Framer Motion", level: "85%", desc: "UI transitions and layout animations" },
+    ],
   },
   {
-    title: "Backend & Databases",
-    description: "Architecting secure, scalable microservices and robust database structures.",
-    glow: "rgba(34, 197, 94, 0.12)",
+    title: "Backend & databases",
+    description: "Structured APIs, authentication, and relational data models.",
     items: [
-      { name: "FastAPI", level: "90%", desc: "High-performance async Python backend endpoints" },
-      { name: "Node.js & Express", level: "85%", desc: "JavaScript runtime APIs, middleware integrations" },
-      { name: "PostgreSQL", level: "80%", desc: "Relational database modeling, indexing, queries" },
-      { name: "Supabase", level: "85%", desc: "Backend-as-a-service, authentication, real-time DB" },
-      { name: "MongoDB", level: "80%", desc: "NoSQL document storage, flexible schema handling" },
-      { name: "RESTful APIs", level: "95%", desc: "Resource structures, status codes, query pagination" },
-    ]
+      { name: "FastAPI", level: "90%", desc: "Async Python APIs and Pydantic validation" },
+      { name: "Node.js & Express", level: "85%", desc: "JavaScript runtime APIs and middleware" },
+      { name: "PostgreSQL", level: "80%", desc: "Relational modeling, indexing, SQL queries" },
+      { name: "Supabase", level: "85%", desc: "Postgres, storage buckets, auth, RLS" },
+      { name: "MongoDB", level: "80%", desc: "Document storage and schema design" },
+      { name: "RESTful APIs", level: "95%", desc: "Resource design, pagination, error handling" },
+    ],
   },
   {
-    title: "AI & Intelligent Automation",
-    description: "Connecting AI brains to systems for chatbots, RAG search, and automated workflows.",
-    glow: "rgba(168, 85, 247, 0.12)",
+    title: "AI & automation",
+    description: "Connecting language models to real workflows and messaging channels.",
     items: [
-      { name: "OpenAI API", level: "90%", desc: "Custom ChatGPT model fine-tuning, embeddings generation" },
-      { name: "LangChain & LangGraph", level: "85%", desc: "Orchestrating agent chains, cyclical decision graphs" },
-      { name: "RAG Systems", level: "85%", desc: "Semantic search vector databases, context prompting" },
-      { name: "AI Agents", level: "80%", desc: "Autonomous task-execution loops, tool-calling definitions" },
-      { name: "Custom Chatbots", level: "90%", desc: "Integrations for WhatsApp, web interfaces, and support" },
-      { name: "Twilio & Dialogflow", level: "80%", desc: "SMS queues, NLP modeling, interactive voice triggers" },
-    ]
+      { name: "OpenAI API", level: "90%", desc: "Tool calling, embeddings, structured output" },
+      { name: "LangChain & LangGraph", level: "85%", desc: "Agent chains and stateful decision graphs" },
+      { name: "RAG systems", level: "85%", desc: "Vector search and grounded context retrieval" },
+      { name: "AI agents", level: "80%", desc: "Multi-step task execution and tool routing" },
+      { name: "Custom chatbots", level: "90%", desc: "WhatsApp, web support, and booking assistants" },
+      { name: "Twilio & Dialogflow", level: "80%", desc: "Messaging queues and NLP triggers" },
+    ],
   },
   {
-    title: "Cloud, DevOps & Tools",
-    description: "Deploying code safely with continuous delivery pipelines and Docker boxes.",
-    glow: "rgba(244, 63, 94, 0.12)",
+    title: "Cloud & tooling",
+    description: "Containerized deployments, version control, and design handoff.",
     items: [
-      { name: "Docker", level: "75%", desc: "Containerizing services for clean deployment parity" },
-      { name: "Git & GitHub", level: "90%", desc: "Version branch controls, CI/CD actions, merge flows" },
-      { name: "Linux Systems", level: "80%", desc: "Command line shells, system configs, package updates" },
-      { name: "AWS Services", level: "70%", desc: "Cloud computing instances, static storage s3, setup" },
-      { name: "Vercel & Render", level: "90%", desc: "Auto-deploy hooks, frontend hosting, web service setup" },
-      { name: "Figma", level: "85%", desc: "UI mockup translation, vector exports, styles inspection" },
-    ]
-  }
+      { name: "Docker", level: "75%", desc: "Containerized builds and environment parity" },
+      { name: "Git & GitHub", level: "90%", desc: "Branch workflows and CI/CD actions" },
+      { name: "Linux", level: "80%", desc: "Shell tooling, services, server configuration" },
+      { name: "AWS", level: "70%", desc: "Compute instances and S3 object storage" },
+      { name: "Vercel & Render", level: "90%", desc: "Automated frontend and API deployments" },
+      { name: "Figma", level: "85%", desc: "UI inspection, design tokens, vector assets" },
+    ],
+  },
 ];
 
 const TechShowcase = () => {
   return (
-    <section className="py-20 relative overflow-hidden">
-      <div className="container mx-auto px-4 z-10 relative">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-14 max-w-2xl mx-auto"
-        >
-          <Badge className="px-3 py-1 bg-primary/10 text-primary border-primary/20 mb-2.5 text-xs font-semibold">
-            🚀 Skills & Toolkit
-          </Badge>
-          <h2 className="text-3xl md:text-5xl font-black mb-3 font-outfit leading-tight tracking-tight">
-            Technologies I <span className="gradient-text">Master</span>
-          </h2>
-          <p className="text-muted-foreground text-sm leading-relaxed">
-            A structured look at languages, developer packages, cloud platforms, and vector models I leverage to build robust digital software.
+    <section className="py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-12">
+          <p className="text-xs font-mono text-muted-foreground mb-2">
+            Technical stack
           </p>
-        </motion.div>
+          <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-foreground mb-3">
+            Technologies I work with
+          </h2>
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            Languages, frameworks, databases, and deployment tools used across recent production projects.
+          </p>
+        </div>
 
         <TooltipProvider delayDuration={150}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {techGroups.map((group, groupIdx) => (
-              <motion.div
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {techGroups.map((group) => (
+              <div
                 key={group.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: groupIdx * 0.08, duration: 0.6 }}
+                className="p-6 rounded-xl border border-border bg-card flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
               >
-                <GlowCard
-                  glowColor={group.glow}
-                  className="p-6 h-full border border-border/10 bg-card/35 backdrop-blur-xl shadow-lg flex flex-col justify-between"
-                >
-                  <div>
-                    <h3 className="text-lg font-bold mb-1.5 tracking-tight text-foreground flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                      {group.title}
-                    </h3>
-                    <p className="text-xs text-muted-foreground mb-5 leading-relaxed">
-                      {group.description}
-                    </p>
-                    
-                    <div className="flex flex-wrap gap-2">
-                      {group.items.map((tech) => (
-                        <Tooltip key={tech.name}>
-                          <TooltipTrigger asChild>
-                            <motion.div
-                              whileHover={{ scale: 1.04, y: -0.5 }}
-                              whileTap={{ scale: 0.98 }}
-                            >
-                              <Badge
-                                variant="secondary"
-                                className="px-3 py-1 text-xs font-medium cursor-pointer border border-border/5 bg-background/55 hover:bg-primary hover:text-primary-foreground transition-all duration-300 flex items-center gap-1 shadow-sm"
-                              >
-                                <span>{tech.name}</span>
-                                <span className="text-[9px] opacity-75 font-mono">({tech.level})</span>
-                              </Badge>
-                            </motion.div>
-                          </TooltipTrigger>
-                          <TooltipContent className="max-w-xs border border-border/10 p-3 shadow-xl rounded-xl">
-                            <div className="space-y-1">
-                              <p className="font-semibold text-xs text-primary">{tech.name} • {tech.level}</p>
-                              <p className="text-[11px] text-muted-foreground leading-relaxed">{tech.desc}</p>
-                            </div>
-                          </TooltipContent>
-                        </Tooltip>
-                      ))}
-                    </div>
+                <div>
+                  <h3 className="text-base font-medium text-foreground mb-1">
+                    {group.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground mb-5 leading-relaxed">
+                    {group.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((tech) => (
+                      <Tooltip key={tech.name}>
+                        <TooltipTrigger asChild>
+                          <button
+                            type="button"
+                            className="px-3 py-1.5 rounded-lg text-xs font-medium border border-border bg-background hover:bg-secondary text-foreground transition-colors duration-150 inline-flex items-center gap-1.5"
+                          >
+                            <span>{tech.name}</span>
+                            <span className="text-[11px] text-muted-foreground font-mono tabular-nums">
+                              {tech.level}
+                            </span>
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent className="max-w-xs border border-border bg-card text-foreground p-3 rounded-lg shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+                          <div className="space-y-1">
+                            <p className="font-medium text-xs text-foreground">
+                              {tech.name} · {tech.level}
+                            </p>
+                            <p className="text-xs text-muted-foreground leading-relaxed">
+                              {tech.desc}
+                            </p>
+                          </div>
+                        </TooltipContent>
+                      </Tooltip>
+                    ))}
                   </div>
-                </GlowCard>
-              </motion.div>
+                </div>
+              </div>
             ))}
           </div>
         </TooltipProvider>
@@ -534,7 +381,13 @@ const TechShowcase = () => {
 };
 
 // CV Hub Modal
-const CVHubModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
+const CVHubModal = ({
+  isOpen,
+  onClose,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+}) => {
   const { toast } = useToast();
   const [copied, setCopied] = useState(false);
 
@@ -542,20 +395,24 @@ const CVHubModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
     navigator.clipboard.writeText("darlamiumesh123@gmail.com");
     setCopied(true);
     toast({
-      title: "Email Copied!",
-      description: "darlamiumesh123@gmail.com has been copied to your clipboard.",
+      title: "Email copied",
+      description: "darlamiumesh123@gmail.com copied to clipboard.",
     });
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleDownload = () => {
     toast({
-      title: "CV Update in Progress",
-      description: "Umesh's latest resume is currently being reformatted. Opening Gmail draft to request CV directly...",
+      title: "Opening email request",
+      description:
+        "Umesh's latest resume is shared directly on request. Opening Gmail draft.",
     });
     setTimeout(() => {
-      window.open("https://mail.google.com/mail/?view=cm&fs=1&to=darlamiumesh123@gmail.com&su=Request for Resume - Umesh Darlami", "_blank");
-    }, 1200);
+      window.open(
+        "https://mail.google.com/mail/?view=cm&fs=1&to=darlamiumesh123@gmail.com&su=Request%20for%20Resume%20-%20Umesh%20Darlami",
+        "_blank"
+      );
+    }, 800);
   };
 
   return (
@@ -566,124 +423,129 @@ const CVHubModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.18, ease: EASE }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-foreground/30 backdrop-blur-[2px]"
           />
 
           <motion.div
-            initial={{ scale: 0.9, opacity: 0, y: 20 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            transition={{ type: "spring", damping: 25, stiffness: 350 }}
-            className="bg-card border border-border/10 rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl relative overflow-hidden z-10"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.2, ease: EASE }}
+            className="bg-card border border-border rounded-2xl p-6 max-w-md w-full shadow-[0_12px_32px_rgba(0,0,0,0.12)] relative z-10"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="absolute -top-20 -left-20 w-40 h-40 bg-primary/10 rounded-full blur-[80px] pointer-events-none" />
-            <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-accent/10 rounded-full blur-[80px] pointer-events-none" />
+            <div className="flex justify-between items-start mb-5">
+              <div>
+                <p className="text-xs font-mono text-muted-foreground mb-1">
+                  Curriculum vitae
+                </p>
+                <h3 className="text-lg font-medium text-foreground tracking-tight">
+                  Umesh Darlami Magar
+                </h3>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Full-Stack Developer & Software Engineer
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close modal"
+                className="rounded-lg w-8 h-8 flex items-center justify-center border border-border bg-background hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors duration-150"
+              >
+                <X className="w-4 h-4" strokeWidth={1.5} />
+              </button>
+            </div>
 
-            <div className="relative z-10">
-              <div className="flex justify-between items-start mb-5">
-                <div>
-                  <Badge className="px-2.5 py-0.5 bg-primary/10 text-primary border-primary/20 text-[9px] font-bold tracking-wider mb-1 uppercase">
-                    Curriculum Vitae
-                  </Badge>
-                  <h3 className="text-xl font-black text-foreground tracking-tight font-outfit">
-                    Umesh Darlami Magar
-                  </h3>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    Full-Stack Developer & Software Engineer
-                  </p>
+            <div className="grid grid-cols-2 gap-3 mb-5">
+              <div className="p-3 rounded-xl bg-background border border-border">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-0.5">
+                  <Calendar className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
+                  <span>Experience</span>
                 </div>
-                <button
-                  onClick={onClose}
-                  className="rounded-full w-7 h-7 flex items-center justify-center border border-border/10 bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
+                <p className="text-xs text-muted-foreground">2+ years web dev</p>
+              </div>
+              <div className="p-3 rounded-xl bg-background border border-border">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-0.5">
+                  <Globe className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
+                  <span>Education</span>
+                </div>
+                <p className="text-xs text-muted-foreground">BCSIT student</p>
+              </div>
+              <div className="p-3 rounded-xl bg-background border border-border">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-0.5">
+                  <MapPin className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
+                  <span>Location</span>
+                </div>
+                <p className="text-xs text-muted-foreground">Kathmandu, Nepal</p>
+              </div>
+              <div className="p-3 rounded-xl bg-background border border-border">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-0.5">
+                  <Clock className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
+                  <span>Availability</span>
+                </div>
+                <p className="text-xs text-muted-foreground">Open to roles</p>
+              </div>
+            </div>
+
+            <div className="mb-5">
+              <h4 className="text-xs font-medium text-muted-foreground mb-2">
+                Core competencies
+              </h4>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  "React & Next.js",
+                  "TypeScript",
+                  "FastAPI (Python)",
+                  "Node.js & Express",
+                  "Supabase & PostgreSQL",
+                  "AI Agents & Chatbots",
+                ].map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-2.5 py-1 rounded-md text-xs bg-secondary text-foreground inline-flex items-center gap-1.5"
+                  >
+                    <Check className="w-3 h-3 text-[#16a34a]" strokeWidth={1.75} />
+                    <span>{skill}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-4 border-t border-border">
+              <div className="flex flex-col sm:flex-row gap-2">
+                <Button
+                  onClick={handleDownload}
+                  className="flex-1 h-10 rounded-lg gap-2 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium"
                 >
-                  ✕
-                </button>
+                  <Download className="w-4 h-4" strokeWidth={1.5} />
+                  <span>Request latest CV</span>
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={handleCopyEmail}
+                  className="h-10 rounded-lg gap-2 border-border bg-background hover:bg-secondary text-xs font-medium"
+                >
+                  <Copy className="w-4 h-4" strokeWidth={1.5} />
+                  <span>{copied ? "Copied" : "Copy email"}</span>
+                </Button>
               </div>
 
-              {/* Grid Metadata */}
-              <div className="grid grid-cols-2 gap-3 mb-5">
-                <div className="p-3 rounded-2xl bg-muted/30 border border-border/5">
-                  <div className="flex items-center gap-1 text-[11px] font-semibold text-foreground/85 mb-0.5">
-                    <Calendar className="w-3.5 h-3.5 text-primary" />
-                    <span>Experience</span>
-                  </div>
-                  <p className="text-[11px] text-muted-foreground">2+ Years Web Dev</p>
+              <div className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-secondary/60 border border-border text-xs">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <MessageSquare className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  <span>Prefer direct chat</span>
                 </div>
-                <div className="p-3 rounded-2xl bg-muted/30 border border-border/5">
-                  <div className="flex items-center gap-1 text-[11px] font-semibold text-foreground/85 mb-0.5">
-                    <Globe className="w-3.5 h-3.5 text-emerald-500" />
-                    <span>Education</span>
-                  </div>
-                  <p className="text-[11px] text-muted-foreground">BCSIT Student</p>
-                </div>
-                <div className="p-3 rounded-2xl bg-muted/30 border border-border/5">
-                  <div className="flex items-center gap-1 text-[11px] font-semibold text-foreground/85 mb-0.5">
-                    <MapPin className="w-3.5 h-3.5 text-red-400" />
-                    <span>Location</span>
-                  </div>
-                  <p className="text-[11px] text-muted-foreground">Kathmandu, Nepal</p>
-                </div>
-                <div className="p-3 rounded-2xl bg-muted/30 border border-border/5">
-                  <div className="flex items-center gap-1 text-[11px] font-semibold text-foreground/85 mb-0.5">
-                    <Sparkles className="w-3.5 h-3.5 text-yellow-500" />
-                    <span>Availability</span>
-                  </div>
-                  <p className="text-[11px] text-muted-foreground">Immediate Freelance</p>
-                </div>
-              </div>
-
-              {/* Skills */}
-              <div className="mb-5">
-                <h4 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-2">
-                  Key Competencies
-                </h4>
-                <div className="flex flex-wrap gap-1">
-                  {["React & Next.js", "TypeScript", "FastAPI (Python)", "Node.js & Express", "Supabase & PostgreSQL", "AI Agents & Chatbots"].map((skill) => (
-                    <Badge key={skill} variant="secondary" className="px-2 py-0.5 text-[9px] font-medium bg-card border border-border/10 flex items-center gap-1">
-                      <Check className="w-2.5 h-2.5 text-emerald-500" />
-                      <span>{skill}</span>
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-
-              {/* Actions */}
-              <div className="space-y-3 pt-3 border-t border-border/10">
-                <div className="flex flex-col sm:flex-row gap-2">
-                  <Button 
-                    onClick={handleDownload}
-                    className="flex-1 gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs py-4.5"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Request Latest CV</span>
-                  </Button>
-                  <Button 
-                    variant="outline"
-                    onClick={handleCopyEmail}
-                    className="gap-2 border-border/15 bg-muted/20 hover:bg-muted/40 font-semibold text-xs py-4.5"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>{copied ? "Copied" : "Copy Email"}</span>
-                  </Button>
-                </div>
-
-                <div className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 text-xs text-foreground/90">
-                  <div className="flex items-center gap-1.5">
-                    <MessageSquare className="w-3.5 h-3.5 text-emerald-500" />
-                    <span className="font-semibold text-emerald-600">Prefer direct chat?</span>
-                  </div>
-                  <a
-                    href="https://wa.me/9779863755744?text=Hi%20Umesh!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20request%20your%20CV."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[10px] font-bold text-emerald-600 hover:text-emerald-500 flex items-center gap-1 transition-colors"
-                  >
-                    <span>WhatsApp Me</span>
-                    <ExternalLink className="w-2.5 h-2.5" />
-                  </a>
-                </div>
+                <a
+                  href="https://wa.me/9779863755744?text=Hi%20Umesh!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20request%20your%20CV."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-primary hover:underline inline-flex items-center gap-1"
+                >
+                  <span>WhatsApp</span>
+                  <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
+                </a>
               </div>
             </div>
           </motion.div>
@@ -693,182 +555,78 @@ const CVHubModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
   );
 };
 
-// Hero left-side text column
-const HeroText = ({ onOpenResume }: { onOpenResume: () => void }) => {
-  return (
-    <div className="space-y-5 text-left">
-      <div className="inline-flex">
-        <Badge className="px-3 py-1 bg-primary/10 text-primary border-primary/20 text-xs font-semibold flex items-center gap-1.5 hover:bg-primary/15 transition-colors">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          <span>Available for Freelance & Roles</span>
-        </Badge>
-      </div>
-
-      <div className="space-y-1">
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-none font-outfit text-foreground">
-          Hi, I am <br />
-          <span className="gradient-text font-black">Umesh Darlami</span>
-        </h1>
-        <h2 className="text-base sm:text-lg md:text-xl font-medium text-foreground/80 tracking-tight h-14 sm:h-10 flex items-center">
-          <span className="text-muted-foreground mr-1.5 font-light">I build</span>
-          <TypewriterRoles />
-        </h2>
-      </div>
-
-      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-md">
-        I am a Computer Science student (BCSIT) specializing in crafting modern web solutions, fast FastAPI backends, and custom automated chatbot systems that connect workflows with AI brains.
-      </p>
-
-      <div className="flex flex-wrap gap-3 pt-2">
-        <Button size="lg" className="gap-1.5 group relative overflow-hidden bg-primary hover:bg-primary/90 shadow-md font-semibold text-xs text-primary-foreground py-5" asChild>
-          <Link to="/projects">
-            <Play className="h-3.5 w-3.5 fill-current text-primary-foreground" />
-            <span>Explore Work</span>
-            <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
-          </Link>
-        </Button>
-        
-        <Button 
-          size="lg" 
-          variant="outline" 
-          className="gap-1.5 border-border/10 bg-card/40 hover:bg-muted font-semibold text-xs text-foreground py-5"
-          onClick={onOpenResume}
-        >
-          <Download className="h-3.5 w-3.5" />
-          <span>Get Resume / CV</span>
-        </Button>
-      </div>
-
-      <div className="flex gap-2.5 pt-1">
-        {[
-          { icon: Github, href: "https://github.com/UDM11", label: "GitHub" },
-          { icon: Linkedin, href: "https://www.linkedin.com/in/umesh-darlami-magar-a96a37284/", label: "LinkedIn" },
-          { icon: Mail, href: "mailto:darlamiumesh123@gmail.com", label: "Email" },
-        ].map((social, index) => (
-          <motion.a
-            key={social.label}
-            href={social.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={social.label}
-            whileHover={{ scale: 1.08, y: -1.5 }}
-            whileTap={{ scale: 0.96 }}
-            className="rounded-full w-9 h-9 flex items-center justify-center bg-card border border-border/10 hover:border-primary/30 text-muted-foreground hover:text-primary transition-all duration-300 shadow-sm"
-          >
-            <social.icon className="h-4 w-4" />
-          </motion.a>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-// Bottom CTA Callout
+// Bottom CTA
 const CallToAction = () => {
   return (
-    <section className="py-20 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(14,165,233,0.03),transparent_70%)] pointer-events-none" />
-      
-      <div className="container mx-auto px-4 z-10 relative">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="max-w-4xl mx-auto p-6 sm:p-10 md:p-14 rounded-3xl border border-white/5 bg-gradient-to-br from-card/30 via-card/10 to-transparent backdrop-blur-2xl shadow-2xl relative overflow-hidden text-center group"
-        >
-          <div className="absolute -top-32 -left-32 w-56 h-56 bg-primary/10 rounded-full blur-[90px] pointer-events-none group-hover:bg-primary/15 transition-all duration-500" />
-          <div className="absolute -bottom-32 -right-32 w-56 h-56 bg-accent/10 rounded-full blur-[90px] pointer-events-none group-hover:bg-accent/15 transition-all duration-500" />
-
-          <div className="relative z-10 max-w-xl mx-auto">
-            <Badge className="px-3 py-1 bg-primary/10 text-primary border-primary/20 mb-3 text-xs font-semibold">
-              🤝 Let's Collaborate
-            </Badge>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black mb-4 font-outfit leading-tight tracking-tight">
-              Ready to Build Something <span className="gradient-text">Amazing?</span>
-            </h2>
-            <p className="text-muted-foreground text-xs sm:text-sm mb-8 leading-relaxed">
-              Whether you need a tailored conversational AI chatbot, a fast database REST API, or a responsive React frontend, let's connect and write premium code together.
+    <section className="py-16 border-t border-border bg-card">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-border bg-background p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div className="max-w-xl space-y-3">
+            <p className="text-xs font-mono text-muted-foreground">
+              Available for collaboration
             </p>
-
-            <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
-              <Button size="lg" className="w-full sm:w-auto gap-1.5 group relative overflow-hidden bg-primary hover:bg-primary/90 shadow-md font-semibold text-xs text-primary-foreground py-5" asChild>
-                <Link to="/contact">
-                  <Sparkles className="h-4 w-4" />
-                  <span>Start Your Project</span>
-                  <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-              </Button>
-              
-              <Button size="lg" variant="outline" className="w-full sm:w-auto gap-1.5 border-white/10 bg-white/5 hover:bg-white/10 hover:border-primary/20 font-semibold text-xs text-foreground py-5" asChild>
-                <Link to="/projects">
-                  <Eye className="h-4 w-4" />
-                  <span>Explore My Work</span>
-                </Link>
-              </Button>
-            </div>
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
+              Have a web app, API, or chatbot project in mind
+            </h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Send over your scope or timeline. I work on full-stack React and FastAPI builds as well as custom WhatsApp and LLM integrations.
+            </p>
           </div>
-        </motion.div>
+
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <Button
+              size="lg"
+              className="h-11 px-5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium gap-2"
+              asChild
+            >
+              <Link to="/contact">
+                <span>Start a project</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </Link>
+            </Button>
+
+            <Button
+              size="lg"
+              variant="outline"
+              className="h-11 px-5 rounded-lg border-border bg-card hover:bg-secondary text-foreground text-sm font-medium"
+              asChild
+            >
+              <Link to="/projects">View projects</Link>
+            </Button>
+          </div>
+        </div>
       </div>
     </section>
   );
 };
 
 const Home = () => {
-  const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 300], [0, 60]);
-  const y2 = useTransform(scrollY, [0, 300], [0, -60]);
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
-  
   const [showResumeModal, setShowResumeModal] = useState(false);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (heroRef.current) {
-        const rect = heroRef.current.getBoundingClientRect();
-        setMousePosition({
-          x: (e.clientX - rect.left) / (rect.width || 1),
-          y: (e.clientY - rect.top) / (rect.height || 1),
-        });
-      }
-    };
-
-    const heroElement = heroRef.current;
-    if (heroElement) {
-      heroElement.addEventListener('mousemove', handleMouseMove);
-      return () => heroElement.removeEventListener('mousemove', handleMouseMove);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (showResumeModal) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    document.body.style.overflow = showResumeModal ? "hidden" : "unset";
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     };
   }, [showResumeModal]);
 
   const homeSchema = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    "mainEntity": {
+    mainEntity: {
       "@type": "Person",
-      "name": "Umesh Darlami Magar",
-      "alternateName": "Umesh Darlami",
-      "jobTitle": "Full-Stack Developer & Software Engineer",
-      "url": "https://umeshdarlami.com.np/",
-      "image": "https://umeshdarlami.com.np/profile.jpg",
-      "sameAs": [
+      name: "Umesh Darlami Magar",
+      alternateName: "Umesh Darlami",
+      jobTitle: "Full-Stack Developer & Software Engineer",
+      url: "https://umeshdarlami.com.np/",
+      image: "https://umeshdarlami.com.np/profile.png",
+      sameAs: [
         "https://github.com/UDM11",
-        "https://www.linkedin.com/in/umesh-darlami-magar-a96a37284/"
+        "https://www.linkedin.com/in/umesh-darlami-magar-a96a37284/",
       ],
-      "description": "Full-stack developer, software engineer, and BCSIT student based in Kathmandu, Nepal. Specializing in React, FastAPI, and custom AI agent integrations.",
-      "knowsAbout": [
+      description:
+        "Full-stack developer, software engineer, and BCSIT student based in Kathmandu, Nepal. Specializing in React, FastAPI, and custom AI agent integrations.",
+      knowsAbout: [
         "Software Engineering",
         "Full-stack Web Development",
         "React",
@@ -877,144 +635,142 @@ const Home = () => {
         "Generative AI",
         "Artificial Intelligence Chatbots",
         "Supabase",
-        "PostgreSQL"
+        "PostgreSQL",
       ],
-      "address": {
+      address: {
         "@type": "PostalAddress",
-        "addressLocality": "Kathmandu",
-        "addressCountry": "NP"
+        addressLocality: "Kathmandu",
+        addressCountry: "NP",
       },
-      "alumniOf": {
+      alumniOf: {
         "@type": "EducationalOrganization",
-        "name": "Liberty College"
-      }
-    }
+        name: "Liberty College",
+      },
+    },
   };
 
   return (
-    <div className="min-h-screen text-foreground">
-      <SEO 
+    <div className="min-h-screen bg-background text-foreground">
+      <SEO
         title="Umesh Darlami - Full-Stack Developer & Software Engineer | BCSIT Student"
         description="Official portfolio of Umesh Darlami, a full-stack developer, software engineer, and BCSIT student in Kathmandu, Nepal. Specializing in React, FastAPI, LLM integrations, and custom AI chatbots."
         keywords="Umesh Darlami, Umesh Darlami Magar, Full-Stack Developer, Software Engineer, Nepal Developer, BCSIT, React Developer, FastAPI, AI Integration, WhatsApp Chatbot Developer, Portfolio"
         schema={homeSchema}
       />
       <Navbar />
+
       <main>
-        {/* Hero Section */}
-        <motion.section
-          ref={heroRef}
-          className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background pt-24 pb-12"
-          style={{ opacity }}
-        >
-          {/* Background overlay */}
-          <div className="absolute inset-0 z-0 pointer-events-none">
-            <motion.img
-              src={heroBg}
-              alt="Hero Background"
-              className="w-full h-full object-cover"
-              style={{
-                scale: 1.08,
-                x: mousePosition.x * 15,
-                y: mousePosition.y * 15,
-                opacity: 0.05,
-              }}
-            />
-            <div className="absolute inset-0 bg-grid-pattern opacity-[0.2]" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,hsl(var(--background))_90%)]" />
-            <div className="absolute inset-0 bg-gradient-to-b from-background/0 via-background/10 to-background" />
-          </div>
-
-          <FloatingParticles />
-
-          {/* Glow spots */}
-          <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        {/* Hero */}
+        <section className="pt-28 pb-16 sm:pt-36 sm:pb-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <motion.div
-              className="absolute top-1/4 left-1/4 w-72 h-72 rounded-full bg-gradient-to-r from-primary/10 to-accent/10 blur-[100px]"
-              style={{ y: y1 }}
-              animate={{
-                scale: [1, 1.15, 1],
-                rotate: [0, 360],
-              }}
-              transition={{
-                duration: 20,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-            />
-            <motion.div
-              className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full bg-gradient-to-l from-accent/10 to-primary/10 blur-[100px]"
-              style={{ y: y2 }}
-              animate={{
-                scale: [1.15, 1, 1.15],
-                rotate: [360, 0],
-              }}
-              transition={{
-                duration: 24,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-            />
-          </div>
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: EASE }}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+            >
+              {/* Left column: copy + actions */}
+              <div className="lg:col-span-7 space-y-6">
+                <div className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground">
+                  <span className="w-2 h-2 rounded-full bg-[#16a34a]" />
+                  <span>Available for freelance & full-time roles · Kathmandu</span>
+                </div>
 
-          {/* Grid Layout Container */}
-          <div className="container mx-auto px-4 z-10 relative mt-4">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center max-w-5xl mx-auto">
-              {/* Left Column Text details */}
-              <div className="lg:col-span-7">
-                <HeroText onOpenResume={() => setShowResumeModal(true)} />
+                <div className="space-y-4">
+                  <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-medium tracking-[-0.025em] leading-[1.06] text-foreground">
+                    Full-stack web apps, FastAPI backends, and AI chatbots.
+                  </h1>
+                  <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
+                    I&apos;m Umesh Darlami, a BCSIT student and software developer building React interfaces, PostgreSQL APIs, and automated WhatsApp & LLM workflows.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <Button
+                    size="lg"
+                    className="h-11 px-5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium gap-2"
+                    asChild
+                  >
+                    <Link to="/projects">
+                      <span>Explore work</span>
+                      <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                    </Link>
+                  </Button>
+
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="h-11 px-5 rounded-lg border-border bg-card hover:bg-secondary text-foreground text-sm font-medium gap-2"
+                    onClick={() => setShowResumeModal(true)}
+                  >
+                    <Download className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
+                    <span>Resume / CV</span>
+                  </Button>
+                </div>
+
+                <div className="flex items-center gap-2 pt-2">
+                  {[
+                    { icon: Github, href: "https://github.com/UDM11", label: "GitHub" },
+                    {
+                      icon: Linkedin,
+                      href: "https://www.linkedin.com/in/umesh-darlami-magar-a96a37284/",
+                      label: "LinkedIn",
+                    },
+                    { icon: Mail, href: "mailto:darlamiumesh123@gmail.com", label: "Email" },
+                  ].map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      className="w-9 h-9 rounded-lg border border-border bg-card hover:bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors duration-150"
+                    >
+                      <social.icon className="h-4 w-4" strokeWidth={1.5} />
+                    </a>
+                  ))}
+                </div>
               </div>
-              
-              {/* Right Column Profile Bezel & Console */}
-              <div className="lg:col-span-5 flex flex-col items-center gap-6">
-                <ProfileBezel />
+
+              {/* Right column: Portrait + Interactive Console */}
+              <div className="lg:col-span-5 space-y-4">
+                <div className="flex items-center gap-4 p-3 rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                  <img
+                    src="/profile.png"
+                    alt="Umesh Darlami"
+                    className="w-14 h-14 rounded-lg object-cover border border-border shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-foreground truncate">
+                      Umesh Darlami Magar
+                    </p>
+                    <p className="text-xs text-muted-foreground truncate">
+                      Full-Stack & AI Integration Developer
+                    </p>
+                    <p className="text-[11px] font-mono text-muted-foreground mt-0.5">
+                      github.com/UDM11
+                    </p>
+                  </div>
+                </div>
+
                 <DeveloperConsole />
               </div>
-            </div>
+            </motion.div>
           </div>
+        </section>
 
-          {/* Scroll Down */}
-          <motion.div
-            className="absolute bottom-3 left-1/2 -translate-x-1/2 cursor-pointer z-10 hidden sm:block"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.4 }}
-            whileHover={{ scale: 1.05 }}
-            onClick={() => window.scrollTo({ top: window.innerHeight - 80, behavior: 'smooth' })}
-          >
-            <div className="flex flex-col items-center gap-1">
-              <span className="text-[10px] text-muted-foreground font-semibold">Scroll to explore</span>
-              <motion.div
-                className="w-5 h-8 border-2 border-primary rounded-full flex justify-center p-1 bg-card/25 backdrop-blur-md"
-                animate={{ y: [0, 4, 0] }}
-                transition={{ duration: 2.2, repeat: Infinity }}
-              >
-                <motion.div
-                  className="w-1 h-1 bg-primary rounded-full"
-                  animate={{ y: [0, 8, 0] }}
-                  transition={{ duration: 2.2, repeat: Infinity }}
-                />
-              </motion.div>
-              <ChevronDown className="h-3 w-3 text-primary animate-bounce mt-0.5" />
-            </div>
-          </motion.div>
-        </motion.section>
-
-        {/* Stats Section */}
         <StatsSection />
-
-        {/* Technologies showcase */}
         <TechShowcase />
-
-        {/* Call to action */}
         <CallToAction />
       </main>
 
       <Footer />
       <WhatsAppButton />
-      
-      {/* CV Hub Modal */}
-      <CVHubModal isOpen={showResumeModal} onClose={() => setShowResumeModal(false)} />
+
+      <CVHubModal
+        isOpen={showResumeModal}
+        onClose={() => setShowResumeModal(false)}
+      />
     </div>
   );
 };

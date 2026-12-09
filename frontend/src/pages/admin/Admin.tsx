@@ -8,7 +8,6 @@ import {
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import profileImg from "@/assets/profile.webp";
 
 // Modular tab views
 import { Login } from "./Login";
@@ -275,7 +274,7 @@ export function Admin() {
       {/* Brand Header */}
       <div className="flex items-center gap-3 h-16 px-4 border-b border-white/5">
         <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-white/10">
-          <img src={profileImg} alt="Umesh Darlami" className="w-full h-full object-cover" />
+          <img src="/profile.png" alt="Umesh Darlami" className="w-full h-full object-cover" />
         </div>
         {!isCollapsed && (
           <motion.span 

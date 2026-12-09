@@ -2,13 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    /* Ink-tinted light neutral ramp */
+    --background: 216 24% 97%;
     --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
@@ -17,68 +14,57 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
 
-    --primary: 199 89% 48%;
+    /* Single cobalt-sky accent with >= 4.5:1 contrast against white */
+    --primary: 201 90% 34%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96%;
+    --secondary: 216 20% 94%;
     --secondary-foreground: 222 47% 11%;
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 216 20% 94%;
+    --muted-foreground: 218 14% 43%;
 
-    --accent: 271 91% 65%;
+    --accent: 201 90% 34%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 199 89% 48%;
+    --border: 220 20% 90%;
+    --input: 220 20% 88%;
+    --ring: 201 90% 34%;
 
     --radius: 0.75rem;
-
-    /* Custom portfolio colors */
-    --gradient-start: 199 89% 48%;
-    --gradient-end: 271 91% 65%;
-    --hero-glow: 199 89% 48%;
-    --card-hover: 199 89% 96%;
   }
 
   .dark {
-    --background: 222 47% 4%;
-    --foreground: 210 40% 98%;
+    --background: 224 28% 6%;
+    --foreground: 220 23% 95%;
 
-    --card: 222 47% 8%;
-    --card-foreground: 210 40% 98%;
+    --card: 223 24% 9%;
+    --card-foreground: 220 23% 95%;
 
-    --popover: 222 47% 8%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 223 24% 9%;
+    --popover-foreground: 220 23% 95%;
 
-    --primary: 199 89% 48%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 201 86% 52%;
+    --primary-foreground: 224 28% 6%;
 
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 223 20% 14%;
+    --secondary-foreground: 220 23% 95%;
 
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 223 20% 14%;
+    --muted-foreground: 220 14% 62%;
 
-    --accent: 271 91% 65%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 201 86% 52%;
+    --accent-foreground: 224 28% 6%;
 
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 68% 54%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 199 89% 48%;
-
-    /* Custom portfolio colors for dark mode */
-    --gradient-start: 199 89% 48%;
-    --gradient-end: 271 91% 65%;
-    --hero-glow: 199 89% 60%;
-    --card-hover: 217 33% 12%;
+    --border: 223 18% 16%;
+    --input: 223 18% 16%;
+    --ring: 201 86% 52%;
   }
 }
 
@@ -88,12 +74,12 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6, .font-outfit {
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
   html {
@@ -102,66 +88,7 @@ All colors MUST be HSL.
 }
 
 @layer utilities {
-  .gradient-text {
-    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
-  }
-
-  .gradient-border {
-    position: relative;
-    background: linear-gradient(
-      135deg,
-      hsl(var(--gradient-start)),
-      hsl(var(--gradient-end))
-    );
-    padding: 2px;
-    border-radius: var(--radius);
-  }
-
-  .gradient-border > * {
-    @apply bg-background rounded-[calc(var(--radius)-2px)];
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-20px);
-    }
-  }
-
-  .animate-glow {
-    animation: glow 2s ease-in-out infinite alternate;
-  }
-
-  @keyframes glow {
-    from {
-      box-shadow: 0 0 20px hsl(var(--hero-glow) / 0.2);
-    }
-    to {
-      box-shadow: 0 0 40px hsl(var(--hero-glow) / 0.6);
-    }
-  }
-
-  .bg-grid-pattern {
-    background-size: 40px 40px;
-    background-image: 
-      linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
-  }
-  .dark .bg-grid-pattern {
-    background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  }
-  .footer-grid-pattern {
-    background-size: 40px 40px;
-    background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }

@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import profileImg from "@/assets/profile.webp";
 
 interface LoginProps {
   API_BASE: string;
@@ -52,7 +51,7 @@ export const Login: React.FC<LoginProps> = ({ API_BASE, onSuccess }) => {
       >
         {/* Profile Avatar Header */}
         <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-primary/40 shadow-xl mb-4 shrink-0">
-          <img src={profileImg} alt="Umesh Darlami" className="w-full h-full object-cover" />
+          <img src="/profile.png" alt="Umesh Darlami" className="w-full h-full object-cover" />
         </div>
 
         <Card className="w-full border-border bg-card/65 backdrop-blur-xl shadow-2xl rounded-2xl overflow-hidden">
