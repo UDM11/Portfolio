@@ -1,25 +1,31 @@
 import * as React from "react";
+
 import { cn } from "@/lib/utils";
 
-export interface GlowCardProps extends React.HTMLAttributes<HTMLDivElement> {
-  glowColor?: string;
-  glowSize?: number;
+export function GlowCard({
+  className,
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={cn(
+        "relative rounded-2xl border border-border bg-card p-8 shadow-soft card-lift overflow-hidden",
+        className
+      )}
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-16 -right-16 h-32 w-32 rounded-full bg-primary/10 blur-[100px]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-16 -left-16 h-32 w-32 rounded-full bg-accent/10 blur-[100px]"
+      />
+      {children}
+    </div>
+  );
 }
 
-export const GlowCard = React.forwardRef<HTMLDivElement, GlowCardProps>(
-  ({ className, children, glowColor: _glowColor, glowSize: _glowSize, ...props }, ref) => {
-    return (
-      <div
-        className={cn(
-          "rounded-xl border border-border bg-card text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-150 hover:border-foreground/15",
-          className
-        )}
-        ref={ref}
-        {...props}
-      >
-        {children}
-      </div>
-    );
-  }
-);
-GlowCard.displayName = "GlowCard";

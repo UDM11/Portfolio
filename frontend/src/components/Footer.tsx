@@ -1,25 +1,9 @@
-import { useState, useEffect } from "react";
-import { Github, Linkedin, Mail, MapPin, Clock } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Clock, ArrowUpRight, Send, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Button } from "./ui/button";
+import { cn } from "@/lib/utils";
 
 const Footer = () => {
-  const [localTime, setLocalTime] = useState("");
-
-  useEffect(() => {
-    const updateTime = () => {
-      const options = {
-        timeZone: "Asia/Kathmandu",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true,
-      } as const;
-      setLocalTime(new Date().toLocaleTimeString("en-US", options));
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 60000);
-    return () => clearInterval(interval);
-  }, []);
-
   const quickLinks = [
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
@@ -52,50 +36,57 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="border-t border-border bg-card">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10">
+    <footer className="relative overflow-hidden border-t border-border bg-card">
+      {/* Top accent line */}
+      <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+
+      <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 pb-12 md:grid-cols-2 lg:grid-cols-12">
           {/* Identity */}
-          <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg overflow-hidden border border-border bg-secondary shrink-0">
-                <img
-                  src="/profile.png"
-                  alt="Umesh Darlami"
-                  className="w-full h-full object-cover"
-                />
+          <div className="space-y-5 lg:col-span-4">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-border bg-secondary">
+                <img src="/profile.png" alt="Umesh Darlami" className="w-full h-full object-cover" />
               </div>
-              <span className="text-base font-semibold tracking-tight text-foreground">
-                Umesh Darlami
-              </span>
+              <div>
+                <span className="font-display text-lg font-bold tracking-tight text-foreground">
+                  Umesh Darlami
+                </span>
+                <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-muted-foreground">
+                  Full-Stack Developer
+                </span>
+              </div>
             </div>
-            <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
-              Full-stack developer building React interfaces, FastAPI services, and custom AI workflows.
+            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Crafting digital experiences with React, FastAPI, and AI. Based in Kathmandu, Nepal.
             </p>
-            <div className="flex flex-col gap-2 text-xs text-muted-foreground font-mono tabular-nums">
-              <div className="flex items-center gap-2">
-                <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
+            <div className="flex flex-col gap-2 font-mono text-xs tabular-nums text-muted-foreground">
+              <div className="flex items-center gap-2.5">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" strokeWidth={1.5} />
                 <span>Kathmandu, Nepal</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Clock className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
-                <span>{localTime || "--:--"} NPT</span>
+              <div className="flex items-center gap-2.5">
+                <Clock className="h-3.5 w-3.5 shrink-0 text-primary" strokeWidth={1.5} />
+                <span>UTC+5:45 (NPT)</span>
               </div>
             </div>
           </div>
 
           {/* Navigation */}
           <div className="lg:col-span-2">
-            <h4 className="text-sm font-medium text-foreground mb-3">Navigation</h4>
-            <ul className="space-y-2">
+            <h4 className="mb-4 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+              Navigation
+            </h4>
+            <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     to={link.href}
                     onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"
+                    className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-all duration-200 hover:text-foreground hover:translate-x-1"
                   >
-                    {link.name}
+                    <span>{link.name}</span>
+                    <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100" strokeWidth={1.5} />
                   </Link>
                 </li>
               ))}
@@ -104,11 +95,14 @@ const Footer = () => {
 
           {/* Capabilities */}
           <div className="lg:col-span-3">
-            <h4 className="text-sm font-medium text-foreground mb-3">Capabilities</h4>
-            <ul className="space-y-2">
+            <h4 className="mb-4 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+              Capabilities
+            </h4>
+            <ul className="space-y-2.5">
               {services.map((service) => (
-                <li key={service} className="text-sm text-muted-foreground">
-                  {service}
+                <li key={service} className="flex items-center gap-2.5 text-sm text-muted-foreground">
+                  <span className="h-1 w-1 shrink-0 rounded-full bg-primary/60" />
+                  <span>{service}</span>
                 </li>
               ))}
             </ul>
@@ -116,31 +110,46 @@ const Footer = () => {
 
           {/* Connect */}
           <div className="lg:col-span-3">
-            <h4 className="text-sm font-medium text-foreground mb-3">Connect</h4>
-            <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-              Reach out on GitHub, LinkedIn, or by email.
+            <h4 className="mb-4 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+              Connect
+            </h4>
+            <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
+              Open to freelance and full-time opportunities. Let's build something great.
             </p>
-            <div className="flex gap-2">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                  title={social.name}
-                  className="w-9 h-9 rounded-lg border border-border bg-background hover:bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors duration-150"
-                >
-                  <social.icon className="h-4 w-4" strokeWidth={1.5} />
-                </a>
-              ))}
+            <div className="flex flex-wrap gap-3">
+              {socialLinks.map((social) => {
+                const SocialIcon = social.icon;
+                return (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
+                    className="card-lift flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground transition-all duration-300 hover:text-primary hover:border-primary/40 hover:-translate-y-1"
+                  >
+                    <SocialIcon className="h-4 w-4" strokeWidth={1.5} />
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        <div className="pt-6 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-muted-foreground font-mono">
-          <span>© 2026 Umesh Darlami</span>
-          <span>Kathmandu, Nepal</span>
+        {/* Watermark */}
+        <div
+          aria-hidden
+          className="pointer-events-none select-none absolute -bottom-20 left-1/2 -translate-x-1/2 text-center font-display text-[10vw] font-black leading-none tracking-tight text-foreground/[0.03] lg:text-[8rem] md:text-[6rem]"
+        >
+          UMESH
+        </div>
+
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-border pt-8 font-mono text-xs text-muted-foreground sm:flex-row">
+          <span>© {new Date().getFullYear()} Umesh Darlami. All rights reserved.</span>
+          <div className="flex items-center gap-2 text-xs">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent animate-[pulse-soft_2s_infinite]" />
+            <span>Built with React & FastAPI</span>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,8 +1,7 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { useEffect } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
@@ -11,51 +10,60 @@ import Skills from "./pages/Skills";
 import Contact from "./pages/Contact";
 import Admin from "./pages/admin/Admin";
 import NotFound from "./pages/NotFound";
+import { ThemeProvider } from "@/hooks/use-theme";
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { AIChatbot } from "@/components/AIChatbot";
 
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: { refetchOnWindowFocus: false, retry: 1 },
+  },
+});
 
-const queryClient = new QueryClient();
+const pageVariants = {
+  initial: { opacity: 0, y: 10 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -10 },
+};
 
-const VersionChecker = () => {
+function VersionChecker() {
   const location = useLocation();
 
   useEffect(() => {
-    const checkVersion = async () => {
-      if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
-        return;
-      }
-      try {
-        const res = await fetch("/version.json", { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          const localVersion = localStorage.getItem("app_version");
-          if (localVersion && localVersion !== data.version) {
-            localStorage.setItem("app_version", data.version);
-            window.location.reload();
-          } else if (!localVersion) {
-            localStorage.setItem("app_version", data.version);
-          }
+    if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") return;
+    fetch("/version.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data?.version) return;
+        const localVersion = localStorage.getItem("app_version");
+        if (localVersion && localVersion !== data.version) {
+          localStorage.setItem("app_version", data.version);
+          window.location.reload();
+        } else if (!localVersion) {
+          localStorage.setItem("app_version", data.version);
         }
-      } catch (e) {
-        console.warn("Version check failed:", e);
-      }
-    };
-    checkVersion();
+      })
+      .catch(() => undefined);
   }, [location.pathname]);
 
   return null;
-};
+}
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <VersionChecker />
-        <Routes>
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={location.pathname}
+        initial={pageVariants.initial}
+        animate={pageVariants.animate}
+        exit={pageVariants.exit}
+        transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+        className="min-h-screen bg-background text-foreground"
+      >
+        <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
@@ -66,11 +74,25 @@ const App = () => (
           <Route path="/admin/:tab" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-        <AIChatbot />
-      </BrowserRouter>
-    </TooltipProvider>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <ThemeProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <VersionChecker />
+          <AnimatedRoutes />
+          <AIChatbot />
+        </BrowserRouter>
+      </TooltipProvider>
+    </ThemeProvider>
   </QueryClientProvider>
 );
 
 export default App;
-

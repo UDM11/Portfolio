@@ -8,7 +8,6 @@ import {
   Code2,
   Terminal,
   ExternalLink,
-  Calendar,
   MapPin,
   Copy,
   RefreshCw,
@@ -17,26 +16,114 @@ import {
   MessageSquare,
   Globe,
   Clock,
+  Calendar,
+  GraduationCap,
+  Sparkles,
+  Code,
+  Layers,
+  Database,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useToast } from "@/hooks/use-toast";
-import {
-  Tooltip,
-  TooltipTrigger,
-  TooltipContent,
-  TooltipProvider,
-} from "@/components/ui/tooltip";
-import SEO from "@/components/SEO";
+import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip";
+import { SectionHeading, Reveal } from "@/components/ui/section";
+import { StatCard } from "@/components/ui/stat-card";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { GlowCard } from "@/components/ui/GlowCard";
+import { SEO } from "@/components/SEO";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const EASE = [0.23, 1, 0.32, 1] as const;
 
-// Interactive Developer Console (Hero focal moment)
-const DeveloperConsole = () => {
+const stats = [
+  { value: "10+", label: "Projects shipped", details: "Full-stack apps, APIs, and AI integrations" },
+  { value: "2+", label: "Years experience", details: "Production frontend and Python backend" },
+  { value: "50+", label: "Features built", details: "Across client and personal projects" },
+  { value: "UTC+5:45", label: "Based in Kathmandu", details: "Available for remote roles worldwide" },
+];
+
+const skillGroups = [
+  {
+    title: "Frontend",
+    color: "text-primary",
+    items: [
+      { name: "React", level: 92 },
+      { name: "TypeScript", level: 90 },
+      { name: "Next.js", level: 85 },
+      { name: "Tailwind CSS", level: 95 },
+      { name: "Framer Motion", level: 88 },
+    ],
+  },
+  {
+    title: "Backend",
+    color: "text-accent",
+    items: [
+      { name: "FastAPI", level: 90 },
+      { name: "Node.js & Express", level: 85 },
+      { name: "PostgreSQL", level: 82 },
+      { name: "Supabase", level: 88 },
+      { name: "RESTful APIs", level: 95 },
+    ],
+  },
+  {
+    title: "AI & Automation",
+    color: "text-primary",
+    items: [
+      { name: "OpenAI API", level: 90 },
+      { name: "LangChain", level: 85 },
+      { name: "RAG Systems", level: 82 },
+      { name: "AI Agents", level: 80 },
+      { name: "WhatsApp Automation", level: 92 },
+    ],
+  },
+  {
+    title: "Cloud & DevOps",
+    color: "text-accent",
+    items: [
+      { name: "Docker", level: 78 },
+      { name: "Git & GitHub", level: 90 },
+      { name: "Linux", level: 80 },
+      { name: "AWS", level: 72 },
+      { name: "Vercel & Render", level: 88 },
+    ],
+  },
+];
+
+const featuredProjects = [
+  {
+    title: "E-Commerce Platform",
+    description: "Full-stack marketplace with Stripe payments, inventory management, and admin dashboard.",
+    image: "/placeholder.svg",
+    tech: ["React", "FastAPI", "PostgreSQL", "Stripe"],
+    category: "E-Commerce",
+    status: "Live",
+  },
+  {
+    title: "AI Customer Support Bot",
+    description: "WhatsApp-integrated LLM chatbot with RAG, multi-language support, and ticket escalation.",
+    image: "/placeholder.svg",
+    tech: ["LangChain", "OpenAI", "Twilio", "Supabase"],
+    category: "AI & Automation",
+    status: "Production",
+  },
+  {
+    title: "SaaS Analytics Dashboard",
+    description: "Real-time analytics dashboard with data visualization, user management, and export reports.",
+    image: "/placeholder.svg",
+    tech: ["Next.js", "Python", "Recharts", "PostgreSQL"],
+    category: "SaaS",
+    status: "Beta",
+  },
+];
+
+// Interactive Terminal Hero
+const DeveloperTerminal = () => {
   const [activeTab, setActiveTab] = useState<"json" | "sh">("json");
   const [shLogs, setShLogs] = useState<string[]>([]);
   const [isRunning, setIsRunning] = useState(false);
@@ -48,20 +135,18 @@ const DeveloperConsole = () => {
     }
   }, [shLogs]);
 
-  const runShScript = () => {
+  const runShScript = useCallback(() => {
     if (isRunning) return;
     setIsRunning(true);
-    setShLogs(["$ npm run check-stack"]);
+    setShLogs(["$ npm run diagnostics"]);
 
     const logs = [
-      "Initializing diagnostics...",
-      "Supabase PostgreSQL client ... OK",
-      "FastAPI + OpenAI RAG endpoint ... OK",
-      "Active modules:",
-      "  - React / Next.js (UI architecture)",
-      "  - FastAPI / PostgreSQL (REST APIs)",
-      "  - LangChain / WhatsApp bots (automation)",
-      "Status: ready",
+      "Checking environment variables... OK",
+      "Supabase PostgreSQL connection... OK",
+      "FastAPI backend health... OK",
+      "React frontend build... OK",
+      "AI agent workflows... OK",
+      "All systems operational.",
     ];
 
     logs.forEach((log, index) => {
@@ -70,24 +155,23 @@ const DeveloperConsole = () => {
         if (index === logs.length - 1) {
           setIsRunning(false);
         }
-      }, (index + 1) * 280);
+      }, (index + 1) * 300);
     });
-  };
+  }, [isRunning]);
 
   useEffect(() => {
     if (activeTab === "sh" && shLogs.length === 0) {
       runShScript();
     }
-  }, [activeTab]);
+  }, [activeTab, shLogs.length, runShScript]);
 
   return (
-    <div className="rounded-2xl border border-[#1e2433] bg-[#0b0d14] text-[#eef0f5] shadow-[0_12px_32px_rgba(11,13,20,0.14)] overflow-hidden w-full">
-      {/* Window bar */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.08] bg-[#11141c]">
+    <div className="group relative rounded-2xl border border-border bg-[#0b0d14] text-[#eef0f5] shadow-[0_20px_40px_-10px_rgba(11,13,20,0.35)] overflow-hidden w-full transition-shadow duration-300 hover:shadow-[0_0_0_1px_rgba(99,102,241,0.25),0_24px_48px_-20px_rgba(99,102,241,0.15)]">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#11141c]">
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+          <span className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
+          <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
+          <span className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
         </div>
         <div className="flex items-center gap-1.5 text-xs font-mono text-[#a3a9b8]">
           <Terminal className="w-3.5 h-3.5 text-[#7a8296]" strokeWidth={1.5} />
@@ -96,14 +180,13 @@ const DeveloperConsole = () => {
         <div className="w-10" />
       </div>
 
-      {/* File tabs */}
-      <div className="flex border-b border-white/[0.08] bg-[#0e1118] text-xs font-mono">
+      <div className="flex border-b border-white/10 bg-[#0e1118] text-xs font-mono">
         <button
           type="button"
           onClick={() => setActiveTab("json")}
-          className={`flex items-center gap-2 px-4 py-2 border-r border-white/[0.08] transition-colors duration-150 ${
+          className={`flex items-center gap-2 px-4 py-2 border-r border-white/10 transition-colors duration-200 ${
             activeTab === "json"
-              ? "bg-[#0b0d14] text-[#eef0f5] border-t-2 border-t-[#38bdf8]"
+              ? "bg-[#0b0d14] text-[#eef0f5] border-t-2 border-t-indigo-400"
               : "text-[#7a8296] hover:text-[#a3a9b8]"
           }`}
         >
@@ -116,9 +199,9 @@ const DeveloperConsole = () => {
             setActiveTab("sh");
             if (!isRunning) runShScript();
           }}
-          className={`flex items-center gap-2 px-4 py-2 border-r border-white/[0.08] transition-colors duration-150 ${
+          className={`flex items-center gap-2 px-4 py-2 border-r border-white/10 transition-colors duration-200 ${
             activeTab === "sh"
-              ? "bg-[#0b0d14] text-[#eef0f5] border-t-2 border-t-[#38bdf8]"
+              ? "bg-[#0b0d14] text-[#eef0f5] border-t-2 border-t-emerald-400"
               : "text-[#7a8296] hover:text-[#a3a9b8]"
           }`}
         >
@@ -127,39 +210,18 @@ const DeveloperConsole = () => {
         </button>
       </div>
 
-      {/* Console body */}
-      <div
-        ref={terminalRef}
-        className="p-5 h-[240px] overflow-y-auto font-mono text-xs leading-relaxed text-left"
-      >
+      <div ref={terminalRef} className="p-5 h-[220px] overflow-y-auto font-mono text-xs leading-relaxed text-left">
         {activeTab === "json" ? (
           <pre className="text-[#eef0f5]/90 whitespace-pre-wrap select-all">
             {`{
-  "name": `}
-            <span className="text-[#4cc38a]">"Umesh Darlami"</span>
-            {`,
-  "role": `}
-            <span className="text-[#4cc38a]">"Full-Stack Developer"</span>
-            {`,
-  "education": `}
-            <span className="text-[#4cc38a]">"BCSIT, Liberty College"</span>
-            {`,
-  "location": `}
-            <span className="text-[#4cc38a]">"Kathmandu, Nepal"</span>
-            {`,
-  "focus": [
-    `}
-            <span className="text-[#7dd3fc]">"React / Next.js"</span>
-            {`,
-    `}
-            <span className="text-[#7dd3fc]">"FastAPI / PostgreSQL"</span>
-            {`,
-    `}
-            <span className="text-[#7dd3fc]">"AI Agent Workflows"</span>
-            {`,
-    `}
-            <span className="text-[#7dd3fc]">"WhatsApp Automation"</span>
-            {`
+  "name": "Umesh Darlami",
+  "role": "Full-Stack Developer",
+  "location": "Kathmandu, Nepal",
+  "stack": [
+    "React / TypeScript",
+    "FastAPI / PostgreSQL",
+    "AI Agents / LLMs",
+    "WhatsApp Automation"
   ]
 }`}
           </pre>
@@ -167,10 +229,10 @@ const DeveloperConsole = () => {
           <div className="space-y-1">
             {shLogs.map((log, index) => {
               let colorClass = "text-[#a3a9b8]";
-              if (log.startsWith("$")) colorClass = "text-[#7dd3fc]";
-              else if (log.includes("OK") || log.includes("ready"))
-                colorClass = "text-[#4cc38a]";
-              else if (log.includes("  -")) colorClass = "text-[#eef0f5]";
+              if (log.startsWith("$")) colorClass = "text-[#818cf8]";
+              else if (log.includes("OK") || log.includes("operational"))
+                colorClass = "text-[#4ade80]";
+              else if (log.includes("...")) colorClass = "text-[#eef0f5]";
 
               return (
                 <div key={index} className={colorClass}>
@@ -182,7 +244,7 @@ const DeveloperConsole = () => {
               <button
                 type="button"
                 onClick={runShScript}
-                className="mt-3 text-xs inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1a1e28] border border-white/10 hover:bg-[#232836] text-[#eef0f5] transition-colors duration-150"
+                className="mt-3 text-xs inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1a1e28] border border-white/10 hover:bg-[#232836] text-[#eef0f5] transition-colors duration-200"
               >
                 <RefreshCw className="w-3 h-3" strokeWidth={1.5} />
                 <span>Rerun diagnostics</span>
@@ -192,191 +254,17 @@ const DeveloperConsole = () => {
         )}
       </div>
 
-      {/* Status bar */}
-      <div className="flex items-center justify-between px-4 py-2 border-t border-white/[0.08] bg-[#11141c] font-mono text-[11px] text-[#7a8296]">
+      <div className="flex items-center justify-between px-4 py-2 border-t border-white/10 bg-[#11141c] font-mono text-[11px] text-[#7a8296]">
         <div className="flex items-center gap-3">
           <span>UTF-8</span>
           <span>{activeTab === "json" ? "JSON" : "ZSH"}</span>
         </div>
         <div className="flex items-center gap-1.5 text-[#a3a9b8]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#4cc38a]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80]" />
           <span>Online</span>
         </div>
       </div>
     </div>
-  );
-};
-
-// Summary stats — factual portfolio figures, tabular numerals
-const stats = [
-  {
-    number: "10+",
-    label: "Projects shipped",
-    details: "Full-stack web applications, REST APIs, and custom chatbots",
-  },
-  {
-    number: "2+ yrs",
-    label: "Engineering experience",
-    details: "Production frontend, Python backend, and freelance delivery",
-  },
-  {
-    number: "FastAPI + React",
-    label: "Primary stack",
-    details: "TypeScript, PostgreSQL, Supabase, and LangChain workflows",
-  },
-  {
-    number: "UTC+5:45",
-    label: "Kathmandu base",
-    details: "Available for remote freelance and engineering roles",
-  },
-];
-
-const StatsSection = () => {
-  return (
-    <section className="py-12 border-y border-border bg-card">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="p-5 rounded-xl border border-border bg-background flex flex-col justify-between"
-            >
-              <div>
-                <p className="text-xs font-medium text-muted-foreground mb-2">
-                  {stat.label}
-                </p>
-                <div className="text-2xl font-medium tracking-tight text-foreground tabular-nums mb-2">
-                  {stat.number}
-                </div>
-              </div>
-              <p className="text-xs text-muted-foreground leading-relaxed pt-3 border-t border-border">
-                {stat.details}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// Tech Stack Showcase
-const techGroups = [
-  {
-    title: "Frontend architecture",
-    description: "Responsive, accessible interfaces with strict type safety.",
-    items: [
-      { name: "React", level: "90%", desc: "Component architecture, hooks, state management" },
-      { name: "Next.js", level: "85%", desc: "SSR, static generation, routing optimization" },
-      { name: "TypeScript", level: "85%", desc: "Strict type safety, interfaces, generics" },
-      { name: "Tailwind CSS", level: "95%", desc: "Utility-first layouts and design systems" },
-      { name: "HTML & CSS", level: "95%", desc: "Semantic markup, flexbox/grid, responsive layout" },
-      { name: "Framer Motion", level: "85%", desc: "UI transitions and layout animations" },
-    ],
-  },
-  {
-    title: "Backend & databases",
-    description: "Structured APIs, authentication, and relational data models.",
-    items: [
-      { name: "FastAPI", level: "90%", desc: "Async Python APIs and Pydantic validation" },
-      { name: "Node.js & Express", level: "85%", desc: "JavaScript runtime APIs and middleware" },
-      { name: "PostgreSQL", level: "80%", desc: "Relational modeling, indexing, SQL queries" },
-      { name: "Supabase", level: "85%", desc: "Postgres, storage buckets, auth, RLS" },
-      { name: "MongoDB", level: "80%", desc: "Document storage and schema design" },
-      { name: "RESTful APIs", level: "95%", desc: "Resource design, pagination, error handling" },
-    ],
-  },
-  {
-    title: "AI & automation",
-    description: "Connecting language models to real workflows and messaging channels.",
-    items: [
-      { name: "OpenAI API", level: "90%", desc: "Tool calling, embeddings, structured output" },
-      { name: "LangChain & LangGraph", level: "85%", desc: "Agent chains and stateful decision graphs" },
-      { name: "RAG systems", level: "85%", desc: "Vector search and grounded context retrieval" },
-      { name: "AI agents", level: "80%", desc: "Multi-step task execution and tool routing" },
-      { name: "Custom chatbots", level: "90%", desc: "WhatsApp, web support, and booking assistants" },
-      { name: "Twilio & Dialogflow", level: "80%", desc: "Messaging queues and NLP triggers" },
-    ],
-  },
-  {
-    title: "Cloud & tooling",
-    description: "Containerized deployments, version control, and design handoff.",
-    items: [
-      { name: "Docker", level: "75%", desc: "Containerized builds and environment parity" },
-      { name: "Git & GitHub", level: "90%", desc: "Branch workflows and CI/CD actions" },
-      { name: "Linux", level: "80%", desc: "Shell tooling, services, server configuration" },
-      { name: "AWS", level: "70%", desc: "Compute instances and S3 object storage" },
-      { name: "Vercel & Render", level: "90%", desc: "Automated frontend and API deployments" },
-      { name: "Figma", level: "85%", desc: "UI inspection, design tokens, vector assets" },
-    ],
-  },
-];
-
-const TechShowcase = () => {
-  return (
-    <section className="py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12">
-          <p className="text-xs font-mono text-muted-foreground mb-2">
-            Technical stack
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-foreground mb-3">
-            Technologies I work with
-          </h2>
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Languages, frameworks, databases, and deployment tools used across recent production projects.
-          </p>
-        </div>
-
-        <TooltipProvider delayDuration={150}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {techGroups.map((group) => (
-              <div
-                key={group.title}
-                className="p-6 rounded-xl border border-border bg-card flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-              >
-                <div>
-                  <h3 className="text-base font-medium text-foreground mb-1">
-                    {group.title}
-                  </h3>
-                  <p className="text-xs text-muted-foreground mb-5 leading-relaxed">
-                    {group.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {group.items.map((tech) => (
-                      <Tooltip key={tech.name}>
-                        <TooltipTrigger asChild>
-                          <button
-                            type="button"
-                            className="px-3 py-1.5 rounded-lg text-xs font-medium border border-border bg-background hover:bg-secondary text-foreground transition-colors duration-150 inline-flex items-center gap-1.5"
-                          >
-                            <span>{tech.name}</span>
-                            <span className="text-[11px] text-muted-foreground font-mono tabular-nums">
-                              {tech.level}
-                            </span>
-                          </button>
-                        </TooltipTrigger>
-                        <TooltipContent className="max-w-xs border border-border bg-card text-foreground p-3 rounded-lg shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
-                          <div className="space-y-1">
-                            <p className="font-medium text-xs text-foreground">
-                              {tech.name} · {tech.level}
-                            </p>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
-                              {tech.desc}
-                            </p>
-                          </div>
-                        </TooltipContent>
-                      </Tooltip>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </TooltipProvider>
-      </div>
-    </section>
   );
 };
 
@@ -401,20 +289,6 @@ const CVHubModal = ({
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleDownload = () => {
-    toast({
-      title: "Opening email request",
-      description:
-        "Umesh's latest resume is shared directly on request. Opening Gmail draft.",
-    });
-    setTimeout(() => {
-      window.open(
-        "https://mail.google.com/mail/?view=cm&fs=1&to=darlamiumesh123@gmail.com&su=Request%20for%20Resume%20-%20Umesh%20Darlami",
-        "_blank"
-      );
-    }, 800);
-  };
-
   return (
     <AnimatePresence>
       {isOpen && (
@@ -425,7 +299,7 @@ const CVHubModal = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18, ease: EASE }}
             onClick={onClose}
-            className="fixed inset-0 bg-foreground/30 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-foreground/25 backdrop-blur-[4px]"
           />
 
           <motion.div
@@ -433,18 +307,18 @@ const CVHubModal = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.2, ease: EASE }}
-            className="bg-card border border-border rounded-2xl p-6 max-w-md w-full shadow-[0_12px_32px_rgba(0,0,0,0.12)] relative z-10"
+            className="bg-card border border-border rounded-2xl p-7 max-w-md w-full shadow-[0_24px_48px_-12px_rgba(0,0,0,0.15)] relative z-10"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex justify-between items-start mb-5">
+            <div className="flex justify-between items-start mb-6">
               <div>
-                <p className="text-xs font-mono text-muted-foreground mb-1">
-                  Curriculum vitae
+                <p className="text-xs font-mono uppercase tracking-[0.18em] text-muted-foreground mb-2">
+                  Curriculum Vitae
                 </p>
-                <h3 className="text-lg font-medium text-foreground tracking-tight">
+                <h3 className="text-lg font-bold text-foreground tracking-tight">
                   Umesh Darlami Magar
                 </h3>
-                <p className="text-xs text-muted-foreground mt-0.5">
+                <p className="text-xs text-muted-foreground mt-1">
                   Full-Stack Developer & Software Engineer
                 </p>
               </div>
@@ -452,35 +326,35 @@ const CVHubModal = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="rounded-lg w-8 h-8 flex items-center justify-center border border-border bg-background hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors duration-150"
+                className="rounded-lg w-9 h-9 flex items-center justify-center border border-border bg-background hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors duration-200"
               >
                 <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 mb-5">
-              <div className="p-3 rounded-xl bg-background border border-border">
+            <div className="grid grid-cols-2 gap-3 mb-6">
+              <div className="p-3 rounded-xl bg-secondary/50 border border-border/50">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-0.5">
                   <Calendar className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
                   <span>Experience</span>
                 </div>
-                <p className="text-xs text-muted-foreground">2+ years web dev</p>
+                <p className="text-xs text-muted-foreground">2+ years</p>
               </div>
-              <div className="p-3 rounded-xl bg-background border border-border">
+              <div className="p-3 rounded-xl bg-secondary/50 border border-border/50">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-0.5">
-                  <Globe className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
+                  <GraduationCap className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
                   <span>Education</span>
                 </div>
-                <p className="text-xs text-muted-foreground">BCSIT student</p>
+                <p className="text-xs text-muted-foreground">BCSIT Student</p>
               </div>
-              <div className="p-3 rounded-xl bg-background border border-border">
+              <div className="p-3 rounded-xl bg-secondary/50 border border-border/50">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-0.5">
                   <MapPin className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
                   <span>Location</span>
                 </div>
                 <p className="text-xs text-muted-foreground">Kathmandu, Nepal</p>
               </div>
-              <div className="p-3 rounded-xl bg-background border border-border">
+              <div className="p-3 rounded-xl bg-secondary/50 border border-border/50">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-foreground mb-0.5">
                   <Clock className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.5} />
                   <span>Availability</span>
@@ -489,9 +363,9 @@ const CVHubModal = ({
               </div>
             </div>
 
-            <div className="mb-5">
-              <h4 className="text-xs font-medium text-muted-foreground mb-2">
-                Core competencies
+            <div className="mb-6">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">
+                Core Competencies
               </h4>
               <div className="flex flex-wrap gap-1.5">
                 {[
@@ -504,44 +378,55 @@ const CVHubModal = ({
                 ].map((skill) => (
                   <span
                     key={skill}
-                    className="px-2.5 py-1 rounded-md text-xs bg-secondary text-foreground inline-flex items-center gap-1.5"
+                    className="px-2.5 py-1 rounded-lg text-xs bg-background border border-border inline-flex items-center gap-1.5"
                   >
-                    <Check className="w-3 h-3 text-[#16a34a]" strokeWidth={1.75} />
+                    <Check className="w-3 h-3 text-emerald-500" strokeWidth={1.75} />
                     <span>{skill}</span>
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="space-y-3 pt-4 border-t border-border">
-              <div className="flex flex-col sm:flex-row gap-2">
+            <div className="space-y-3 pt-6 border-t border-border/50">
+              <div className="flex flex-col sm:flex-row gap-3">
                 <Button
-                  onClick={handleDownload}
-                  className="flex-1 h-10 rounded-lg gap-2 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium"
+                  onClick={() => {
+                    toast({
+                      title: "Resume Requested",
+                      description: "Opening Gmail draft to request your latest CV.",
+                    });
+                    setTimeout(() => {
+                      window.open(
+                        "https://mail.google.com/mail/?view=cm&fs=1&to=darlamiumesh123@gmail.com&su=Request%20for%20Resume%20-%20Umesh%20Darlami",
+                        "_blank"
+                      );
+                    }, 800);
+                  }}
+                  className="flex-1 h-11 rounded-xl gap-2 bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium"
                 >
                   <Download className="w-4 h-4" strokeWidth={1.5} />
-                  <span>Request latest CV</span>
+                  <span>Request Latest CV</span>
                 </Button>
                 <Button
                   variant="outline"
                   onClick={handleCopyEmail}
-                  className="h-10 rounded-lg gap-2 border-border bg-background hover:bg-secondary text-xs font-medium"
+                  className="h-11 rounded-xl gap-2 border-border bg-background hover:bg-secondary text-sm font-medium"
                 >
                   <Copy className="w-4 h-4" strokeWidth={1.5} />
-                  <span>{copied ? "Copied" : "Copy email"}</span>
+                  <span>{copied ? "Copied" : "Copy Email"}</span>
                 </Button>
               </div>
 
-              <div className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-secondary/60 border border-border text-xs">
+              <div className="flex items-center justify-between gap-4 px-3 py-3 rounded-xl bg-secondary/50 border border-border/50 text-xs">
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <MessageSquare className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>Prefer direct chat</span>
                 </div>
                 <a
-                  href="https://wa.me/9779863755744?text=Hi%20Umesh!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20request%20your%20CV."
+                  href="https://wa.me/9779863755744?text=Hi%20Umesh!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-primary hover:underline inline-flex items-center gap-1"
+                  className="font-medium text-primary hover:underline inline-flex items-center gap-1.5"
                 >
                   <span>WhatsApp</span>
                   <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
@@ -555,53 +440,9 @@ const CVHubModal = ({
   );
 };
 
-// Bottom CTA
-const CallToAction = () => {
-  return (
-    <section className="py-16 border-t border-border bg-card">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-border bg-background p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-          <div className="max-w-xl space-y-3">
-            <p className="text-xs font-mono text-muted-foreground">
-              Available for collaboration
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
-              Have a web app, API, or chatbot project in mind
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Send over your scope or timeline. I work on full-stack React and FastAPI builds as well as custom WhatsApp and LLM integrations.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            <Button
-              size="lg"
-              className="h-11 px-5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium gap-2"
-              asChild
-            >
-              <Link to="/contact">
-                <span>Start a project</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-              </Link>
-            </Button>
-
-            <Button
-              size="lg"
-              variant="outline"
-              className="h-11 px-5 rounded-lg border-border bg-card hover:bg-secondary text-foreground text-sm font-medium"
-              asChild
-            >
-              <Link to="/projects">View projects</Link>
-            </Button>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
 const Home = () => {
   const [showResumeModal, setShowResumeModal] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     document.body.style.overflow = showResumeModal ? "hidden" : "unset";
@@ -652,47 +493,58 @@ const Home = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEO
-        title="Umesh Darlami - Full-Stack Developer & Software Engineer | BCSIT Student"
-        description="Official portfolio of Umesh Darlami, a full-stack developer, software engineer, and BCSIT student in Kathmandu, Nepal. Specializing in React, FastAPI, LLM integrations, and custom AI chatbots."
-        keywords="Umesh Darlami, Umesh Darlami Magar, Full-Stack Developer, Software Engineer, Nepal Developer, BCSIT, React Developer, FastAPI, AI Integration, WhatsApp Chatbot Developer, Portfolio"
+        title="Umesh Darlami - Full-Stack Developer & Software Engineer"
+        description="Official portfolio of Umesh Darlami, a full-stack developer based in Kathmandu, Nepal. Specializing in React, FastAPI, LLM integrations, and custom AI chatbots."
+        keywords="Umesh Darlami, Full-Stack Developer, Software Engineer, Nepal Developer, React Developer, FastAPI, AI Integration, WhatsApp Chatbot Developer"
         schema={homeSchema}
       />
       <Navbar />
 
       <main>
-        {/* Hero */}
-        <section className="pt-28 pb-16 sm:pt-36 sm:pb-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Hero Section */}
+        <section className="relative overflow-hidden pt-24 pb-20 sm:pt-32 sm:pb-28">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-grid opacity-30 [mask-image:radial-gradient(50rem_30rem_at_80%_10%,black,transparent)]"
+          />
+          <div className="absolute inset-x-0 top-0 h-[40rem] ambient-glow" />
+
+          <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: EASE }}
+              transition={{ duration: 0.6, ease: EASE }}
               className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
             >
-              {/* Left column: copy + actions */}
+              {/* Left: Copy + Actions */}
               <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground">
-                  <span className="w-2 h-2 rounded-full bg-[#16a34a]" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-mono text-muted-foreground shadow-soft">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-[pulse-soft_2s_infinite] rounded-full bg-emerald-500/40" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                  </span>
                   <span>Available for freelance & full-time roles · Kathmandu</span>
                 </div>
 
                 <div className="space-y-4">
-                  <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-medium tracking-[-0.025em] leading-[1.06] text-foreground">
-                    Full-stack web apps, FastAPI backends, and AI chatbots.
+                  <h1 className="text-5xl font-display font-bold tracking-[-0.03em] leading-[1.05] text-foreground sm:text-[64px] lg:text-[72px]">
+                    Building digital products with{" "}
+                    <span className="text-gradient">React, FastAPI, and AI.</span>
                   </h1>
-                  <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
-                    I&apos;m Umesh Darlami, a BCSIT student and software developer building React interfaces, PostgreSQL APIs, and automated WhatsApp & LLM workflows.
+                  <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-xl">
+                    I'm Umesh Darlami, a full-stack developer and BCSIT student crafting scalable web
+                    applications, robust APIs, and intelligent AI workflows from Kathmandu, Nepal.
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 pt-1">
+                <div className="flex flex-wrap items-center gap-3 pt-2">
                   <Button
                     size="lg"
-                    className="h-11 px-5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium gap-2"
+                    className="h-12 px-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium gap-2 shadow-glow"
                     asChild
                   >
                     <Link to="/projects">
-                      <span>Explore work</span>
+                      <span>Explore Work</span>
                       <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                     </Link>
                   </Button>
@@ -700,7 +552,7 @@ const Home = () => {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="h-11 px-5 rounded-lg border-border bg-card hover:bg-secondary text-foreground text-sm font-medium gap-2"
+                    className="h-12 px-6 rounded-xl border-border bg-card hover:bg-secondary text-foreground text-sm font-medium gap-2"
                     onClick={() => setShowResumeModal(true)}
                   >
                     <Download className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
@@ -708,7 +560,7 @@ const Home = () => {
                   </Button>
                 </div>
 
-                <div className="flex items-center gap-2 pt-2">
+                <div className="flex items-center gap-2 pt-3">
                   {[
                     { icon: Github, href: "https://github.com/UDM11", label: "GitHub" },
                     {
@@ -717,51 +569,190 @@ const Home = () => {
                       label: "LinkedIn",
                     },
                     { icon: Mail, href: "mailto:darlamiumesh123@gmail.com", label: "Email" },
-                  ].map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.label}
-                      className="w-9 h-9 rounded-lg border border-border bg-card hover:bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors duration-150"
-                    >
-                      <social.icon className="h-4 w-4" strokeWidth={1.5} />
-                    </a>
-                  ))}
+                  ].map((social) => {
+                    const SocialIcon = social.icon;
+                    return (
+                      <a
+                        key={social.label}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.label}
+                        className="card-lift w-10 h-10 rounded-xl border border-border bg-card flex items-center justify-center text-muted-foreground hover:text-primary transition-all duration-300"
+                      >
+                        <SocialIcon className="h-4 w-4" strokeWidth={1.5} />
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Right column: Portrait + Interactive Console */}
+              {/* Right: Portrait + Terminal */}
               <div className="lg:col-span-5 space-y-4">
-                <div className="flex items-center gap-4 p-3 rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                <div className="card-lift flex items-center gap-4 p-4 rounded-2xl border border-border bg-card shadow-soft">
                   <img
                     src="/profile.png"
                     alt="Umesh Darlami"
-                    className="w-14 h-14 rounded-lg object-cover border border-border shrink-0"
+                    className="w-16 h-16 rounded-xl object-cover border border-border shrink-0"
                   />
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-foreground truncate">
+                    <p className="text-sm font-semibold text-foreground truncate">
                       Umesh Darlami Magar
                     </p>
                     <p className="text-xs text-muted-foreground truncate">
                       Full-Stack & AI Integration Developer
                     </p>
-                    <p className="text-[11px] font-mono text-muted-foreground mt-0.5">
+                    <p className="text-[10px] font-mono text-muted-foreground mt-0.5">
                       github.com/UDM11
                     </p>
                   </div>
                 </div>
 
-                <DeveloperConsole />
+                <DeveloperTerminal />
               </div>
             </motion.div>
           </div>
         </section>
 
-        <StatsSection />
-        <TechShowcase />
-        <CallToAction />
+        {/* Stats Section */}
+        <section className="border-y border-border bg-background/50 py-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <Reveal className="mb-12">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                {stats.map((stat) => (
+                  <StatCard
+                    key={stat.label}
+                    value={stat.value}
+                    label={stat.label}
+                    details={stat.details}
+                  />
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Featured Projects */}
+        <section className="py-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              eyebrow="Featured Work"
+              title="Selected Projects"
+              description="A curated selection of recent projects spanning web applications, APIs, and AI integrations."
+              className="mb-14 text-center"
+            />
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {featuredProjects.map((project) => (
+                <Card key={project.title} className="group hover:border-primary/40">
+                  <CardContent className="pt-6">
+                    <div className="flex items-center gap-2 mb-4">
+                      <Badge variant="outline" className="text-xs">
+                        {project.category}
+                      </Badge>
+                      <Badge variant="ghost" className="text-xs">
+                        {project.status}
+                      </Badge>
+                    </div>
+                    <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-5">
+                      {project.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2 mb-5">
+                      {project.tech.map((t) => (
+                        <Badge key={t} variant="secondary" className="text-[10px]">
+                          {t}
+                        </Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                  <CardFooter>
+                    <div className="flex items-center gap-3">
+                      <span className="text-xs font-mono text-muted-foreground">View Case Study</span>
+                      <ArrowRight className="w-3 h-3 text-muted-foreground group-hover:text-primary transition-colors" strokeWidth={1.5} />
+                    </div>
+                  </CardFooter>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Skills Grid */}
+        <section className="bg-secondary/30 py-24 border-y border-border/50">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              eyebrow="Technical Expertise"
+              title="Skills & Tools"
+              description="Technologies I use to build scalable, maintainable software."
+              className="mb-14 text-center"
+            />
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+              {skillGroups.map((group) => (
+                <Card key={group.title} className="p-8 hover:border-primary/30 transition-colors">
+                  <CardHeader>
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-2 h-2 rounded-full bg-primary" />
+                      <CardTitle className="text-lg">{group.title}</CardTitle>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="pt-0 space-y-4">
+                    {group.items.map((skill) => (
+                      <div key={skill.name} className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-foreground">{skill.name}</span>
+                          <span className="text-xs font-mono text-muted-foreground">
+                            {skill.level}%
+                          </span>
+                        </div>
+                        <Progress value={skill.level} variant="default" />
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="py-24">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <GlowCard className="text-center">
+              <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-foreground mb-4">
+                Ready to build something amazing?
+              </h2>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-xl mx-auto">
+                I'm available for freelance projects, full-time roles, and collaborations. Let's discuss
+                your next web application, API, or AI integration.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button
+                  size="lg"
+                  className="h-12 px-8 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium gap-2 shadow-glow"
+                  asChild
+                >
+                  <Link to="/contact">
+                    <span>Start a Conversation</span>
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                  </Link>
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-12 px-8 rounded-xl border-border bg-card hover:bg-secondary text-foreground text-sm font-medium gap-2"
+                  onClick={() => setShowResumeModal(true)}
+                >
+                  <Download className="h-4 w-4 text-muted-foreground" strokeWidth={1.5} />
+                  <span>View Resume</span>
+                </Button>
+              </div>
+            </GlowCard>
+          </div>
+        </section>
       </main>
 
       <Footer />

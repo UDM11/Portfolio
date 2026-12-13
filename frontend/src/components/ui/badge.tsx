@@ -4,14 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 backdrop-blur-sm",
+  "inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold transition-all duration-300 backdrop-blur-sm",
   {
     variants: {
       variant: {
-        default: "border-primary/20 bg-primary/10 text-primary hover:bg-primary/20",
-        secondary: "border-white/5 bg-secondary/35 text-secondary-foreground hover:bg-secondary/50",
-        destructive: "border-destructive/20 bg-destructive/10 text-destructive-foreground hover:bg-destructive/20",
-        outline: "border-white/10 bg-white/5 text-foreground hover:bg-white/10 hover:border-primary/30",
+        default: "border-primary/25 bg-primary/10 text-primary hover:bg-primary/20 hover:border-primary/40",
+        secondary:
+          "border-secondary-foreground/20 bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        destructive:
+          "border-destructive/25 bg-destructive/10 text-destructive hover:bg-destructive/20",
+        outline: "border-border bg-background text-foreground hover:bg-secondary",
+        accent: "border-accent/25 bg-accent/10 text-accent hover:bg-accent/20 hover:border-accent/40",
+        ghost: "text-muted-foreground hover:bg-secondary hover:text-foreground",
       },
     },
     defaultVariants: {
